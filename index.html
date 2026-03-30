@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Creator Marketing Platform — GTM Strategy · €2M → €10M</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0c0c0e;
+    --surface: #141416;
+    --surface2: #1a1a1e;
+    --border: #222226;
+    --border-light: #2e2e36;
+    --accent: #e8ff47;
+    --accent2: #ff6b35;
+    --accent3: #47c5ff;
+    --text: #f0f0f2;
+    --text-muted: #80808e;
+    --text-dim: #48485a;
+    --red: #ff4757;
+    --green: #2ed573;
+    --yellow: #ffd32a;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: var(--bg); color: var(--text); font-family: 'DM Sans', sans-serif; font-size: 15px; line-height: 1.7; }
+
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(12,12,14,0.94); backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 40px; height: 52px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-brand { font-family: 'DM Mono', monospace; font-size: 12px; color: var(--text-muted); letter-spacing: 0.06em; }
+  .nav-brand span { color: var(--accent); }
+  .nav-links { display: flex; gap: 22px; list-style: none; }
+  .nav-links a { color: var(--text-muted); text-decoration: none; font-size: 12px; font-weight: 500; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--text); }
+
+  .hero { padding: 110px 40px 72px; max-width: 900px; margin: 0 auto; border-bottom: 1px solid var(--border); }
+  .hero-label {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(232,255,71,0.07); border: 1px solid rgba(232,255,71,0.18);
+    color: var(--accent); padding: 4px 12px; border-radius: 4px;
+    font-size: 11px; font-family: 'DM Mono', monospace; letter-spacing: 0.1em;
+    text-transform: uppercase; margin-bottom: 26px;
+  }
+  .hero h1 { font-family: 'Instrument Serif', serif; font-size: clamp(38px, 5vw, 62px); font-weight: 400; line-height: 1.08; letter-spacing: -0.02em; margin-bottom: 20px; }
+  .hero h1 em { font-style: italic; color: var(--accent); }
+  .hero-sub { font-size: 16px; color: var(--text-muted); max-width: 600px; margin-bottom: 36px; line-height: 1.65; }
+  .hero-meta { display: flex; gap: 36px; flex-wrap: wrap; }
+  .meta-item { display: flex; flex-direction: column; gap: 3px; }
+  .meta-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--text-dim); font-family: 'DM Mono', monospace; }
+  .meta-value { font-size: 13px; font-weight: 500; }
+
+  .layout { display: grid; grid-template-columns: 210px 1fr; max-width: 1080px; margin: 0 auto; }
+  .layout > .roadmap-section { grid-column: 1 / -1; max-width: 100%; }
+
+  .sidebar { position: sticky; top: 52px; height: calc(100vh - 52px); overflow-y: auto; padding: 36px 20px 36px 40px; border-right: 1px solid var(--border); }
+  .sidebar-section { margin-bottom: 26px; }
+  .sidebar-title { font-size: 10px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--text-dim); font-family: 'DM Mono', monospace; margin-bottom: 8px; }
+  .sidebar a { display: block; font-size: 12px; color: var(--text-muted); text-decoration: none; padding: 4px 0; transition: color 0.15s; line-height: 1.4; }
+  .sidebar a:hover { color: var(--text); }
+  .sidebar a.active { color: var(--accent); }
+
+  .content { padding: 52px 56px 100px 56px; }
+  .section { margin-bottom: 64px; }
+  .section-header { display: flex; align-items: baseline; gap: 14px; margin-bottom: 28px; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
+  .section-num { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--text-dim); }
+  .section-title { font-family: 'Instrument Serif', serif; font-size: 26px; font-weight: 400; letter-spacing: -0.01em; }
+
+  h3 { font-size: 10px; font-weight: 500; letter-spacing: 0.12em; margin: 22px 0 10px; color: var(--text-dim); text-transform: uppercase; font-family: 'DM Mono', monospace; }
+  p { color: #c0c0ce; margin-bottom: 14px; line-height: 1.75; font-size: 14px; }
+  strong { color: var(--text); font-weight: 600; }
+
+  .callout { border-left: 3px solid var(--accent); background: rgba(232,255,71,0.04); padding: 14px 18px; border-radius: 0 6px 6px 0; margin: 20px 0; font-size: 13.5px; color: #d0d0de; line-height: 1.7; }
+  .callout.red { border-left-color: var(--red); background: rgba(255,71,87,0.04); }
+  .callout.blue { border-left-color: var(--accent3); background: rgba(71,197,255,0.04); }
+  .callout.orange { border-left-color: var(--accent2); background: rgba(255,107,53,0.04); }
+  .callout.flag { border-left-color: var(--red); background: rgba(255,71,87,0.05); display: flex; gap: 10px; align-items: flex-start; }
+  .flag-icon { flex-shrink: 0; font-size: 14px; margin-top: 2px; }
+
+  .cards { display: grid; gap: 10px; margin: 16px 0; }
+  .cards.two { grid-template-columns: 1fr 1fr; }
+  .cards.three { grid-template-columns: 1fr 1fr 1fr; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 18px; transition: border-color 0.2s; }
+  .card:hover { border-color: var(--border-light); }
+  .card-icon { font-size: 18px; margin-bottom: 8px; }
+  .card-title { font-size: 13px; font-weight: 600; margin-bottom: 5px; color: var(--text); }
+  .card-body { font-size: 13px; color: var(--text-muted); line-height: 1.6; margin: 0; }
+
+  .metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; margin: 20px 0; }
+  .metric { background: var(--surface); padding: 16px; text-align: center; }
+  .metric-val { font-family: 'Instrument Serif', serif; font-size: 26px; line-height: 1; margin-bottom: 4px; }
+  .metric-val.accent { color: var(--accent); }
+  .metric-val.blue { color: var(--accent3); }
+  .metric-val.orange { color: var(--accent2); }
+  .metric-label { font-size: 10px; color: var(--text-dim); font-family: 'DM Mono', monospace; letter-spacing: 0.06em; text-transform: uppercase; }
+
+  .phase { border: 1px solid var(--border); border-radius: 10px; overflow: hidden; margin-bottom: 12px; }
+  .phase-header { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 14px; padding: 16px 20px; background: var(--surface); cursor: pointer; border-bottom: 1px solid transparent; transition: background 0.2s; user-select: none; }
+  .phase-header:hover { background: var(--surface2); }
+  .phase.open .phase-header { border-bottom-color: var(--border); }
+  .phase-badge { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.08em; padding: 3px 8px; border-radius: 3px; font-weight: 500; text-transform: uppercase; }
+  .badge-p1 { background: rgba(232,255,71,0.1); color: var(--accent); }
+  .badge-p2 { background: rgba(71,197,255,0.1); color: var(--accent3); }
+  .badge-p3 { background: rgba(255,107,53,0.1); color: var(--accent2); }
+  .phase-title { font-size: 14px; font-weight: 500; }
+  .phase-timeline { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--text-dim); white-space: nowrap; }
+  .phase-body { max-height: 0; overflow: hidden; transition: max-height 0.4s ease; }
+  .phase.open .phase-body { max-height: 3000px; }
+  .phase-inner { padding: 24px 20px; }
+  .phase-goal { font-size: 13px; color: var(--text-muted); margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
+
+  .initiative { margin-bottom: 18px; padding-bottom: 18px; border-bottom: 1px solid var(--border); }
+  .initiative:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+  .initiative-title { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 6px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .initiative-body { font-size: 13px; color: #b0b0c0; line-height: 1.65; margin: 0; }
+
+  .tag { font-size: 10px; padding: 2px 7px; border-radius: 3px; font-family: 'DM Mono', monospace; letter-spacing: 0.05em; text-transform: uppercase; font-weight: 400; }
+  .tag-high { background: rgba(232,255,71,0.09); color: var(--accent); }
+  .tag-med { background: rgba(71,197,255,0.09); color: var(--accent3); }
+  .tag-ops { background: rgba(255,107,53,0.09); color: var(--accent2); }
+
+  table { width: 100%; border-collapse: collapse; font-size: 13px; margin: 16px 0; }
+  th { text-align: left; padding: 9px 14px; font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-dim); font-family: 'DM Mono', monospace; border-bottom: 1px solid var(--border); font-weight: 400; }
+  td { padding: 11px 14px; border-bottom: 1px solid var(--border); color: #b8b8c8; vertical-align: top; line-height: 1.55; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: rgba(255,255,255,0.015); }
+  .num { font-family: 'DM Mono', monospace; color: var(--text); }
+  .highlight { color: var(--accent); font-weight: 600; }
+
+  .priority-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 5px; }
+  .dot-high { background: var(--accent); }
+  .dot-med { background: var(--green); }
+
+  .icp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 16px 0; }
+  .icp-card { border: 1px solid var(--border); border-radius: 8px; padding: 16px; background: var(--surface); }
+  .icp-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+  .icp-name { font-size: 13px; font-weight: 600; color: var(--text); }
+  .fit-badge { font-size: 10px; padding: 2px 8px; border-radius: 20px; font-family: 'DM Mono', monospace; }
+  .fit-great { background: rgba(46,213,115,0.1); color: var(--green); }
+  .fit-okay { background: rgba(255,211,42,0.1); color: var(--yellow); }
+  .fit-priority { background: rgba(232,255,71,0.15); color: var(--accent); border: 1px solid rgba(232,255,71,0.3); }
+  .icp-body { font-size: 12px; color: var(--text-muted); line-height: 1.6; margin-bottom: 10px; }
+  .icp-tags { display: flex; flex-wrap: wrap; gap: 4px; }
+  .icp-tag { display: inline-block; background: var(--surface2); border: 1px solid var(--border-light); padding: 2px 7px; border-radius: 3px; font-family: 'DM Mono', monospace; font-size: 10px; color: var(--text-muted); }
+
+  .event-table-wrap { border: 1px solid var(--border); border-radius: 8px; overflow: hidden; margin: 16px 0; }
+  .event-table-wrap table { margin: 0; }
+  .event-table-wrap th { background: var(--surface); }
+  .event-mode { display: inline-block; font-size: 10px; padding: 2px 7px; border-radius: 3px; font-family: 'DM Mono', monospace; margin: 1px 2px 1px 0; }
+  .mode-visitor { background: rgba(128,128,142,0.12); color: var(--text-muted); }
+  .mode-exhibitor { background: rgba(71,197,255,0.1); color: var(--accent3); }
+  .mode-speaker { background: rgba(232,255,71,0.1); color: var(--accent); }
+
+  .tools { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 16px 0; }
+  .tool-wide { grid-column: span 2; }
+  .tool { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 14px; display: flex; align-items: flex-start; gap: 10px; }
+  .tool-icon { font-size: 16px; flex-shrink: 0; margin-top: 2px; }
+  .tool-name { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 2px; }
+  .tool-use { font-size: 11px; color: var(--text-muted); line-height: 1.5; margin: 0; }
+
+  .sprint { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin: 16px 0; }
+  .sprint-col { border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+  .sprint-header { padding: 11px 14px; font-size: 10px; font-family: 'DM Mono', monospace; letter-spacing: 0.08em; text-transform: uppercase; border-bottom: 1px solid var(--border); }
+  .sprint-col:nth-child(1) .sprint-header { color: var(--accent); background: rgba(232,255,71,0.04); }
+  .sprint-col:nth-child(2) .sprint-header { color: var(--accent3); background: rgba(71,197,255,0.04); }
+  .sprint-col:nth-child(3) .sprint-header { color: var(--accent2); background: rgba(255,107,53,0.04); }
+  .sprint-items { padding: 12px 14px; list-style: none; }
+  .sprint-items li { font-size: 12.5px; color: var(--text-muted); padding: 5px 0 5px 14px; position: relative; line-height: 1.45; border-bottom: 1px solid rgba(255,255,255,0.03); }
+  .sprint-items li:last-child { border-bottom: none; }
+  .sprint-items li::before { content: '→'; position: absolute; left: 0; color: var(--text-dim); font-size: 11px; top: 6px; }
+  .sprint-items li.flag-item { color: #ff8090; }
+  .sprint-items li.flag-item::before { content: '⚑'; color: var(--red); }
+
+  .assumption-list { list-style: none; margin: 14px 0; }
+  .assumption-list li { font-size: 13.5px; color: #c0c0ce; padding: 9px 0 9px 20px; position: relative; border-bottom: 1px solid var(--border); line-height: 1.6; }
+  .assumption-list li:last-child { border-bottom: none; }
+  .assumption-list li::before { content: '✓'; position: absolute; left: 0; color: var(--green); font-size: 12px; top: 10px; }
+
+  .divider { height: 1px; background: var(--border); margin: 48px 0; }
+  .doc-footer { padding: 32px 56px; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; max-width: 1080px; margin: 0 auto; }
+  .footer-note { font-size: 11px; color: var(--text-dim); font-family: 'DM Mono', monospace; }
+
+  /* ── ARCHITECTURE LINK ───────────────────────────────────── */
+  .arch-link-sidebar {
+    display: block;
+    font-size: 12px;
+    color: #b78aff !important;
+    text-decoration: none;
+    padding: 4px 0;
+    transition: color 0.15s, background 0.15s;
+    line-height: 1.4;
+    border-radius: 4px;
+  }
+  .arch-link-sidebar:hover {
+    color: #d4b0ff !important;
+    background: rgba(183,138,255,0.08);
+    padding-left: 6px;
+  }
+
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border-light); border-radius: 2px; }
+
+  @media (max-width: 860px) {
+    .layout { grid-template-columns: 1fr; }
+    .sidebar { display: none; }
+    .content { padding: 36px 20px; }
+    .cards.two, .cards.three { grid-template-columns: 1fr; }
+    .metrics { grid-template-columns: 1fr 1fr; }
+    .sprint { grid-template-columns: 1fr; }
+    .tools { grid-template-columns: 1fr 1fr; }
+    .icp-grid { grid-template-columns: 1fr; }
+  }
+  /* ── ROADMAP ─────────────────────────────────────────────── */
+  .roadmap-section { padding: 56px 0 0; border-bottom: 1px solid var(--border); background: var(--bg); }
+  .roadmap-inner { max-width: 1080px; margin: 0 auto; padding: 0 56px 56px; }
+  .roadmap-header { display: flex; align-items: baseline; gap: 14px; margin-bottom: 28px; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
+  .roadmap-wrap { overflow-x: auto; padding-bottom: 8px; }
+
+  /* timeline spine */
+  .rm-timeline { position: relative; min-width: 820px; }
+  .rm-spine { position: absolute; top: 148px; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, rgba(232,255,71,0.3) 0%, rgba(71,197,255,0.3) 50%, rgba(255,107,53,0.4) 100%); z-index: 0; }
+  .rm-spine::after { content:''; position:absolute; right:-1px; top:-4px; border:5px solid transparent; border-left-color: rgba(255,107,53,0.5); }
+
+  /* acceleration events row */
+  .rm-events { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 10px; margin-bottom: 16px; position: relative; z-index: 2; }
+  .rm-event { background: var(--surface); border: 1px solid var(--border-light); border-radius: 6px; padding: 9px 12px; cursor: pointer; transition: border-color 0.2s, background 0.2s; text-decoration: none; display: block; }
+  .rm-event:hover { border-color: var(--accent2); background: rgba(255,107,53,0.05); }
+  .rm-event-label { font-size: 9px; font-family: 'DM Mono', monospace; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent2); margin-bottom: 3px; }
+  .rm-event-title { font-size: 12px; font-weight: 600; color: var(--text); line-height: 1.3; }
+  .rm-event-date { font-size: 10px; color: var(--text-dim); font-family: 'DM Mono', monospace; margin-top: 2px; }
+  .rm-connector { width: 1px; height: 16px; background: var(--border-light); margin: 0 auto; position: relative; z-index: 1; }
+
+  /* phase lanes */
+  .rm-phases { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; position: relative; z-index: 2; }
+  .rm-phase { border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+  .rm-phase-head { padding: 12px 14px 10px; border-bottom: 1px solid var(--border); }
+  .rm-phase-badge { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.1em; padding: 2px 7px; border-radius: 3px; font-weight: 500; text-transform: uppercase; display: inline-block; margin-bottom: 5px; }
+  .rm-phase-name { font-size: 12px; font-weight: 600; color: var(--text); line-height: 1.3; }
+  .rm-phase-period { font-size: 10px; color: var(--text-dim); font-family: 'DM Mono', monospace; margin-top: 2px; }
+  .rm-phase-target { font-size: 11px; margin-top: 5px; font-family: 'DM Mono', monospace; }
+  .rm-nodes { padding: 10px; display: flex; flex-direction: column; gap: 6px; }
+  .rm-node { display: block; text-decoration: none; background: var(--surface2); border: 1px solid var(--border); border-radius: 6px; padding: 8px 10px; cursor: pointer; transition: border-color 0.18s, background 0.18s; }
+  .rm-node:hover { background: var(--surface); }
+  .rm-node-title { font-size: 12px; font-weight: 500; color: var(--text); line-height: 1.35; display: flex; align-items: center; gap: 6px; }
+  .rm-node-title .arrow { font-size: 10px; opacity: 0; transition: opacity 0.15s; margin-left: auto; color: var(--accent); }
+  .rm-node:hover .arrow { opacity: 1; }
+  .rm-node-sub { font-size: 11px; color: var(--text-dim); margin-top: 2px; font-family: 'DM Mono', monospace; }
+
+  /* phase color accents */
+  .rm-p1 .rm-phase-head { background: rgba(232,255,71,0.03); border-bottom-color: rgba(232,255,71,0.1); }
+  .rm-p1 .rm-phase-badge { background: rgba(232,255,71,0.1); color: var(--accent); }
+  .rm-p1 .rm-phase-target { color: var(--accent); }
+  .rm-p1 .rm-node:hover { border-color: rgba(232,255,71,0.3); }
+  .rm-p2 .rm-phase-head { background: rgba(71,197,255,0.03); border-bottom-color: rgba(71,197,255,0.1); }
+  .rm-p2 .rm-phase-badge { background: rgba(71,197,255,0.1); color: var(--accent3); }
+  .rm-p2 .rm-phase-target { color: var(--accent3); }
+  .rm-p2 .rm-node:hover { border-color: rgba(71,197,255,0.3); }
+  .rm-p3 .rm-phase-head { background: rgba(255,107,53,0.03); border-bottom-color: rgba(255,107,53,0.1); }
+  .rm-p3 .rm-phase-badge { background: rgba(255,107,53,0.1); color: var(--accent2); }
+  .rm-p3 .rm-phase-target { color: var(--accent2); }
+  .rm-p3 .rm-node:hover { border-color: rgba(255,107,53,0.3); }
+
+  /* revenue arc */
+  .rm-revenue { margin-top: 14px; display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+  .rm-rev-cell { background: var(--surface); padding: 10px 12px; text-align: center; }
+  .rm-rev-val { font-family: 'Instrument Serif', serif; font-size: 20px; line-height: 1; margin-bottom: 2px; }
+  .rm-rev-label { font-size: 9px; color: var(--text-dim); font-family: 'DM Mono', monospace; letter-spacing: 0.06em; text-transform: uppercase; }
+
+  .roadmap-section .section-num { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--text-dim); }
+  .roadmap-section .section-title { font-family: 'Instrument Serif', serif; font-size: 26px; font-weight: 400; letter-spacing: -0.01em; }
+
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-brand"><span>CreatorScale</span> · GTM Strategy 2026–2027</div>
+  <ul class="nav-links">
+    <li><a href="#roadmap" style="color:var(--accent);">↗ Roadmap</a></li>
+    <li><a href="#thesis">Thesis</a></li>
+    <li><a href="#icp">ICP</a></li>
+    <li><a href="#phases">Phases</a></li>
+    <li><a href="#rebrand">Relaunch</a></li>
+    <li><a href="#events">Events</a></li>
+    <li><a href="#math">Revenue</a></li>
+    <li><a href="#day90">90 Days</a></li>
+  </ul>
+</nav>
+
+<div class="hero">
+  <div class="hero-label">🎯 GTM Strategy · Creator Marketing Platform</div>
+  <h1>From <em>€2M</em> to €10M<br>by End of 2027</h1>
+  <p class="hero-sub">A founder-minded GTM strategy for a B2B creator marketing platform — built on 100 proven brand campaigns, a validated ICP, and a clear path to repeatable, scalable revenue in the DACH creator economy. €10M is the conservative target. The upside case is €12–13M.</p>
+  <div class="hero-meta">
+    <div class="meta-item"><span class="meta-label">Platform</span><span class="meta-value">CreatorScale</span></div>
+    <div class="meta-item"><span class="meta-label">Conservative target</span><span class="meta-value">€10M ARR · Q4 2027</span></div>
+    <div class="meta-item"><span class="meta-label">Upside case</span><span class="meta-value">€12–13M with event stack + UK</span></div>
+    <div class="meta-item"><span class="meta-label">Starting point</span><span class="meta-value">~100 brand campaigns · €2M base</span></div>
+  </div>
+</div>
+
+<div class="layout">
+
+<!-- ══ ROADMAP ══════════════════════════════════════════════════════ -->
+<section class="roadmap-section" id="roadmap" style="grid-column:1/-1;">
+  <div class="roadmap-inner">
+    <div class="roadmap-header">
+      <span class="section-num">00</span>
+      <h2 class="section-title">Visual Roadmap — €2M → €10M</h2>
+    </div>
+    <div class="roadmap-wrap">
+      <div class="rm-timeline">
+
+        <!-- acceleration events row -->
+        <div class="rm-events">
+          <a class="rm-event" href="#rebrand" onclick="smoothTo(event,'rebrand')">
+            <div class="rm-event-label">⚡ Pipeline Spike</div>
+            <div class="rm-event-title">Platform Relaunch</div>
+            <div class="rm-event-date">May 2026 · Re-engage every cold contact</div>
+          </a>
+          <a class="rm-event" href="#phases" onclick="smoothTo(event,'phases')">
+            <div class="rm-event-label">🔓 Product Unlock</div>
+            <div class="rm-event-title">Content Review &amp; Creator Approval</div>
+            <div class="rm-event-date">Jun 2026 · Unlocks disqualified segment</div>
+          </a>
+          <a class="rm-event" href="#phases" onclick="smoothTo(event,'phases')">
+            <div class="rm-event-label">📱 Channel Expansion</div>
+            <div class="rm-event-title">Instagram Launch</div>
+            <div class="rm-event-date">Mid-2026 · Re-engage TikTok-declined leads</div>
+          </a>
+          <a class="rm-event" href="#events" onclick="smoothTo(event,'events')">
+            <div class="rm-event-label">🎤 Market Presence</div>
+            <div class="rm-event-title">DMEXCO → EBE → OMR</div>
+            <div class="rm-event-date">2026–2027 · Milestone-gated</div>
+          </a>
+        </div>
+
+        <!-- connectors -->
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px;margin-bottom:0;">
+          <div class="rm-connector"></div>
+          <div class="rm-connector"></div>
+          <div class="rm-connector"></div>
+          <div class="rm-connector"></div>
+        </div>
+
+        <!-- spine -->
+        <div class="rm-spine"></div>
+
+        <!-- phase lanes -->
+        <div class="rm-phases">
+
+          <div class="rm-phase rm-p1">
+            <div class="rm-phase-head">
+              <span class="rm-phase-badge">Phase 1</span>
+              <div class="rm-phase-name">Harvest &amp; Weaponize</div>
+              <div class="rm-phase-period">Now → Q3 2026</div>
+              <div class="rm-phase-target">€2M → €4M conservative · €4.5M upside</div>
+            </div>
+            <div class="rm-nodes" style="padding:12px;">
+              <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:8px;">
+                <div style="background:rgba(232,255,71,0.05);border:1px solid rgba(232,255,71,0.15);border-radius:6px;padding:8px 10px;text-align:center;">
+                  <div style="font-family:'Instrument Serif',serif;font-size:20px;color:var(--accent);line-height:1;">60–70</div>
+                  <div style="font-size:9px;color:var(--text-dim);font-family:'DM Mono',monospace;text-transform:uppercase;letter-spacing:0.06em;margin-top:3px;">Active Advertisers</div>
+                </div>
+                <div style="background:rgba(232,255,71,0.05);border:1px solid rgba(232,255,71,0.15);border-radius:6px;padding:8px 10px;text-align:center;">
+                  <div style="font-family:'Instrument Serif',serif;font-size:20px;color:var(--accent);line-height:1;">€8–12K</div>
+                  <div style="font-size:9px;color:var(--text-dim);font-family:'DM Mono',monospace;text-transform:uppercase;letter-spacing:0.06em;margin-top:3px;">Avg Monthly Spend</div>
+                </div>
+                <div style="background:rgba(232,255,71,0.05);border:1px solid rgba(232,255,71,0.15);border-radius:6px;padding:8px 10px;text-align:center;">
+                  <div style="font-family:'Instrument Serif',serif;font-size:20px;color:var(--accent);line-height:1;">~€4M</div>
+                  <div style="font-size:9px;color:var(--text-dim);font-family:'DM Mono',monospace;text-transform:uppercase;letter-spacing:0.06em;margin-top:3px;">ARR Conservative</div>
+                </div>
+              </div>
+              <a class="rm-node" href="#math" onclick="smoothTo(event,'math')" style="text-align:center;">
+                <div class="rm-node-title" style="justify-content:center;font-size:11px;color:var(--text-dim);">Upside: €4.5M if relaunch fires as planned <span class="arrow">→</span></div>
+              </a>
+            </div>
+          </div>
+
+          <div class="rm-phase rm-p2">
+            <div class="rm-phase-head">
+              <span class="rm-phase-badge">Phase 2</span>
+              <div class="rm-phase-name">Build the Engine</div>
+              <div class="rm-phase-period">Q3 2026 → Q1 2027</div>
+              <div class="rm-phase-target">€4M → €7M conservative · €8.5M upside</div>
+            </div>
+            <div class="rm-nodes" style="padding:12px;">
+              <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:8px;">
+                <div style="background:rgba(71,197,255,0.05);border:1px solid rgba(71,197,255,0.15);border-radius:6px;padding:8px 10px;text-align:center;">
+                  <div style="font-family:'Instrument Serif',serif;font-size:20px;color:var(--accent3);line-height:1;">100–120</div>
+                  <div style="font-size:9px;color:var(--text-dim);font-family:'DM Mono',monospace;text-transform:uppercase;letter-spacing:0.06em;margin-top:3px;">Active Advertisers</div>
+                </div>
+                <div style="background:rgba(71,197,255,0.05);border:1px solid rgba(71,197,255,0.15);border-radius:6px;padding:8px 10px;text-align:center;">
+                  <div style="font-family:'Instrument Serif',serif;font-size:20px;color:var(--accent3);line-height:1;">€12–16K</div>
+                  <div style="font-size:9px;color:var(--text-dim);font-family:'DM Mono',monospace;text-transform:uppercase;letter-spacing:0.06em;margin-top:3px;">Avg Monthly Spend</div>
+                </div>
+                <div style="background:rgba(71,197,255,0.05);border:1px solid rgba(71,197,255,0.15);border-radius:6px;padding:8px 10px;text-align:center;">
+                  <div style="font-family:'Instrument Serif',serif;font-size:20px;color:var(--accent3);line-height:1;">~€7M</div>
+                  <div style="font-size:9px;color:var(--text-dim);font-family:'DM Mono',monospace;text-transform:uppercase;letter-spacing:0.06em;margin-top:3px;">ARR Conservative</div>
+                </div>
+              </div>
+              <a class="rm-node" href="#math" onclick="smoothTo(event,'math')" style="text-align:center;">
+                <div class="rm-node-title" style="justify-content:center;font-size:11px;color:var(--text-dim);">Upside: €8.5M if Instagram + expansion compound <span class="arrow">→</span></div>
+              </a>
+            </div>
+          </div>
+
+          <div class="rm-phase rm-p3">
+            <div class="rm-phase-head">
+              <span class="rm-phase-badge">Phase 3</span>
+              <div class="rm-phase-name">Scale &amp; Defend</div>
+              <div class="rm-phase-period">Q2 2027 → Q4 2027</div>
+              <div class="rm-phase-target">€7M → €10M conservative · €12–13M upside</div>
+            </div>
+            <div class="rm-nodes" style="padding:12px;">
+              <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:8px;">
+                <div style="background:rgba(255,107,53,0.05);border:1px solid rgba(255,107,53,0.15);border-radius:6px;padding:8px 10px;text-align:center;">
+                  <div style="font-family:'Instrument Serif',serif;font-size:20px;color:var(--accent2);line-height:1;">160–200</div>
+                  <div style="font-size:9px;color:var(--text-dim);font-family:'DM Mono',monospace;text-transform:uppercase;letter-spacing:0.06em;margin-top:3px;">Active Advertisers</div>
+                </div>
+                <div style="background:rgba(255,107,53,0.05);border:1px solid rgba(255,107,53,0.15);border-radius:6px;padding:8px 10px;text-align:center;">
+                  <div style="font-family:'Instrument Serif',serif;font-size:20px;color:var(--accent2);line-height:1;">€15–20K</div>
+                  <div style="font-size:9px;color:var(--text-dim);font-family:'DM Mono',monospace;text-transform:uppercase;letter-spacing:0.06em;margin-top:3px;">Avg Monthly Spend</div>
+                </div>
+                <div style="background:rgba(255,107,53,0.05);border:1px solid rgba(255,107,53,0.15);border-radius:6px;padding:8px 10px;text-align:center;">
+                  <div style="font-family:'Instrument Serif',serif;font-size:20px;color:var(--accent2);line-height:1;">~€10M</div>
+                  <div style="font-size:9px;color:var(--text-dim);font-family:'DM Mono',monospace;text-transform:uppercase;letter-spacing:0.06em;margin-top:3px;">ARR Conservative</div>
+                </div>
+              </div>
+              <a class="rm-node" href="#math" onclick="smoothTo(event,'math')" style="text-align:center;">
+                <div class="rm-node-title" style="justify-content:center;font-size:11px;color:var(--text-dim);">Upside: €12–13M with UK + inbound + OMR <span class="arrow">→</span></div>
+              </a>
+            </div>
+          </div>
+
+        </div><!-- /rm-phases -->
+
+        <!-- revenue bar -->
+        <div class="rm-revenue" style="margin-top:16px;">
+          <div class="rm-rev-cell">
+            <div class="rm-rev-val" style="color:var(--text-muted);">€2M</div>
+            <div class="rm-rev-label">Now · Q1 2026</div>
+          </div>
+          <div class="rm-rev-cell">
+            <div class="rm-rev-val" style="color:var(--accent);">€4M</div>
+            <div class="rm-rev-label">Phase 1 · Q3 2026</div>
+          </div>
+          <div class="rm-rev-cell">
+            <div class="rm-rev-val" style="color:var(--accent3);">€7M</div>
+            <div class="rm-rev-label">Phase 2 · Q1 2027</div>
+          </div>
+          <div class="rm-rev-cell">
+            <div class="rm-rev-val" style="color:var(--accent2);">€10M</div>
+            <div class="rm-rev-label">Phase 3 · Q4 2027</div>
+          </div>
+        </div>
+
+      </div><!-- /rm-timeline -->
+    </div><!-- /roadmap-wrap -->
+  </div><!-- /roadmap-inner -->
+</section>
+<!-- ══ END ROADMAP ════════════════════════════════════════════════ -->
+
+<aside class="sidebar">
+  <div class="sidebar-section">
+    <div class="sidebar-title">Overview</div>
+    <a href="#roadmap" style="color:var(--accent);font-weight:500;">↗ Visual Roadmap</a>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-title">Strategy</div>
+    <a href="#thesis">Core Thesis</a>
+    <a href="#icp">ICP & Segmentation</a>
+    <a href="#maturity">Marketing Maturity</a>
+    <a href="#phases">3 Phases</a>
+    <a href="#demo">Demo Process</a>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-title">Acceleration</div>
+    <a href="#rebrand">Relaunch as Pipeline Event</a>
+    <a href="#events">In-Person & Events</a>
+    <a href="#advocates">Customer Advocates</a>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-title">Execution</div>
+    <a href="#architecture">GTM Tool Stack</a>
+    <a href="#gtmengine" class="arch-link-sidebar">↗ GTM Engine Architecture</a>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-title">Validation</div>
+    <a href="#hypotheses">Hypotheses</a>
+    <a href="#math">Revenue Math</a>
+    <a href="#assumptions">Plan Assumptions</a>
+    <a href="#day90">First 90 Days</a>
+    <a href="#honest">What I'm Not Saying</a>
+  </div>
+</aside>
+
+<main class="content">
+
+  <!-- 01 -->
+  <section class="section" id="thesis">
+    <div class="section-header">
+      <span class="section-num">01</span>
+      <h2 class="section-title">Core Strategic Thesis</h2>
+    </div>
+    <div class="callout">
+      <strong>€10M is not a volume problem — it's a precision and expansion problem.</strong><br><br>
+      The platform already has the data, the product, and the proof. 100 brand campaigns have run. The gap between €2M and €10M is not about reaching more brands — it's about reaching the right brands faster, closing them with evidence, expanding them with results, and building referral velocity that makes the DACH marketing community do part of the selling. €10M is the conservative outcome. With event multipliers and UK expansion contributing, €12–13M is the upside.
+    </div>
+    <p>The strategy runs on three interlocking engines — none optional, all reinforcing each other:</p>
+    <div class="cards three">
+      <div class="card">
+        <div class="card-icon">🔍</div>
+        <div class="card-title">Mine & Amplify</div>
+        <p class="card-body">Extract PMF signal from 100 campaigns in Attio. Build ICP v2 backed by real performance data. Every outbound move gets filtered through it.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🎯</div>
+        <div class="card-title">Precision Outbound</div>
+        <p class="card-body">Reach verified-fit brands with evidence-led, vertical-specific outreach. Quality of pipeline over volume. Close fast, expand faster.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🔁</div>
+        <div class="card-title">Community Flywheel</div>
+        <p class="card-body">Turn successful customers into advocates. DACH's marketing community is small and interconnected. In-person is the highest-ROI channel — confirmed by the founding team.</p>
+      </div>
+    </div>
+    <div class="metrics">
+      <div class="metric"><div class="metric-val accent">100</div><div class="metric-label">Brand Campaigns Run</div></div>
+      <div class="metric"><div class="metric-val blue">€12–21</div><div class="metric-label">CPM Range · Brand Campaigns*</div></div>
+      <div class="metric"><div class="metric-val orange">10x</div><div class="metric-label">vs Paid Ads · Reference Client</div></div>
+      <div class="metric"><div class="metric-val accent">12h</div><div class="metric-label">Campaign Go-Live*</div></div>
+    </div>
+    <p style="font-size:11px;color:var(--text-dim);margin-top:-8px;">*Figures from internal campaign data across 100+ brand campaigns. 12h go-live claim validated across multiple verticals.</p>
+  </section>
+
+  <!-- 02 -->
+  <section class="section" id="icp">
+    <div class="section-header">
+      <span class="section-num">02</span>
+      <h2 class="section-title">ICP & Target Segmentation</h2>
+    </div>
+    <p>The platform's ICP doc provides a strong theoretical foundation. Beauty/cosmetics is elevated to <strong>Tier 0</strong> based on confirmed internal feedback on creator affinity and campaign performance. All other Great Fit verticals sit at Tier 1. ICP v2 — empirically validated from Attio analysis — will sharpen or adjust these tiers in Week 1.</p>
+    <div class="icp-grid">
+      <div class="icp-card">
+        <div class="icp-header"><span class="icp-name">🏆 Tier 0 — Beauty & Cosmetics</span><span class="fit-badge fit-priority">Anchor</span></div>
+        <p class="icp-body">Highest creator affinity. TikTok-native content. Sub-€50 products available everywhere. Broad Gen Z/Millennial audience. Confirmed strongest internal performance signal.</p>
+        <div class="icp-tags"><span class="icp-tag">Beauty Brand A</span><span class="icp-tag">Beauty Brand B</span><span class="icp-tag">FMCG Giant</span><span class="icp-tag">Cosmetics Co.</span></div>
+      </div>
+      <div class="icp-card">
+        <div class="icp-header"><span class="icp-name">📱 Tier 1 — Digital Apps</span><span class="fit-badge fit-great">Great Fit</span></div>
+        <p class="icp-body">Zero product cost for creators. Measurable outcomes (installs, signups). Growth-hungry post-Series A brands. Best unit economics of any vertical.</p>
+        <div class="icp-tags"><span class="icp-tag">Dating App</span><span class="icp-tag">Food Discovery App</span><span class="icp-tag">Fitness App</span><span class="icp-tag">Fintech App</span></div>
+      </div>
+      <div class="icp-card">
+        <div class="icp-header"><span class="icp-name">🥤 Tier 1 — FMCG / Food & Bev</span><span class="fit-badge fit-great">Great Fit</span></div>
+        <p class="icp-body">Wide distribution, easy purchase, broad consumer appeal. Sub-€50 price point. TikTok food/lifestyle content is native and high-participation.</p>
+        <div class="icp-tags"><span class="icp-tag">D2C Food Brand</span><span class="icp-tag">Meal Prep Brand</span><span class="icp-tag">Retail Brand</span><span class="icp-tag">Beverage Brand</span></div>
+      </div>
+      <div class="icp-card">
+        <div class="icp-header"><span class="icp-name">✈️ Tier 2 — Travel & Lifestyle</span><span class="fit-badge fit-okay">Good Fit</span></div>
+        <p class="icp-body">Travel Brand case study proves travel works (815K views, €12 CPM). Broad audience, aspirational content, no product friction. Longer qualification cycle.</p>
+        <div class="icp-tags"><span class="icp-tag">Travel Platform</span><span class="icp-tag">Experiences App</span><span class="icp-tag">Mobility Brand</span></div>
+      </div>
+    </div>
+    <div class="callout red">
+      <strong>Hard disqualifiers — enforce without exception:</strong> Medical/pharmacy brands (sensitivity, regulatory exposure, confirmed bad fit from internal docs). D2C products with delivery &gt;10 days or price &gt;€50. Brands requiring full content pre-approval before the Q2 2026 feature launch. Highly niche audiences requiring creator base over-filtering. These don't just convert poorly — they create operational drag that blocks scale.
+    </div>
+  </section>
+
+  <!-- 03 -->
+  <section class="section" id="maturity">
+    <div class="section-header">
+      <span class="section-num">03</span>
+      <h2 class="section-title">Segmentation by Marketing Maturity</h2>
+    </div>
+    <p>ICP vertical tells you <em>who</em> to target. Marketing maturity tells you <em>how</em> to sell to them — and what to expect from each engagement. The same beauty brand can be a fast close or a 6-month slog depending entirely on where they sit on this scale. Misreading maturity is where most GTM motions waste the most time.</p>
+
+    <div class="cards three">
+      <div class="card" style="border-color:rgba(80,80,94,0.5);">
+        <div class="card-title" style="color:var(--text-muted);">Level 1 — Experimenting</div>
+        <p class="card-body" style="font-size:12px;margin-bottom:10px;">Creator marketing is new to them. They've seen competitors do it, or a junior team member pitched the idea. No internal creator marketing function. Budget is exploratory — they'll ask for a small pilot before committing. The decision maker is often the founder or CMO directly.</p>
+        <div style="border-top:1px solid var(--border);padding-top:10px;margin-top:4px;">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+            <div><div style="font-size:9px;color:var(--text-dim);font-family:'DM Mono',monospace;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:2px;">Sales Cycle</div><div style="font-size:12px;color:var(--text);">3–6 weeks</div></div>
+            <div><div style="font-size:9px;color:var(--text-dim);font-family:'DM Mono',monospace;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:2px;">First ACV</div><div style="font-size:12px;color:var(--text);">€5–10K</div></div>
+            <div><div style="font-size:9px;color:var(--text-dim);font-family:'DM Mono',monospace;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:2px;">Close Rate</div><div style="font-size:12px;color:var(--yellow);">~20–30%</div></div>
+            <div><div style="font-size:9px;color:var(--text-dim);font-family:'DM Mono',monospace;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:2px;">Expansion Potential</div><div style="font-size:12px;color:var(--text);">High if first win</div></div>
+          </div>
+        </div>
+        <p style="font-size:11px;color:var(--text-dim);margin-top:10px;margin-bottom:0;line-height:1.5;"><strong style="color:var(--text-muted);">Pitch angle:</strong> Risk reversal. Pay-per-result removes their fear of committing to something unproven. The Standard Entry Campaign is designed exactly for this level.</p>
+      </div>
+
+      <div class="card" style="border-color:rgba(71,197,255,0.2);">
+        <div class="card-title" style="color:var(--accent3);">Level 2 — Already Using Creators</div>
+        <p class="card-body" style="font-size:12px;margin-bottom:10px;">They run influencer campaigns — typically through agencies or manual outreach. They know creator marketing works but find it slow, expensive per creator, and hard to scale. They have a budget line for it. The pain is operational: too much effort for inconsistent output.</p>
+        <div style="border-top:1px solid var(--border);padding-top:10px;margin-top:4px;">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+            <div><div style="font-size:9px;color:var(--text-dim);font-family:'DM Mono',monospace;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:2px;">Sales Cycle</div><div style="font-size:12px;color:var(--text);">1–3 weeks</div></div>
+            <div><div style="font-size:9px;color:var(--text-dim);font-family:'DM Mono',monospace;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:2px;">First ACV</div><div style="font-size:12px;color:var(--text);">€10–20K</div></div>
+            <div><div style="font-size:9px;color:var(--text-dim);font-family:'DM Mono',monospace;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:2px;">Close Rate</div><div style="font-size:12px;color:var(--green);">~40–55%</div></div>
+            <div><div style="font-size:9px;color:var(--text-dim);font-family:'DM Mono',monospace;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:2px;">Expansion Potential</div><div style="font-size:12px;color:var(--text);">Very high</div></div>
+          </div>
+        </div>
+        <p style="font-size:11px;color:var(--text-dim);margin-top:10px;margin-bottom:0;line-height:1.5;"><strong style="color:var(--text-muted);">Pitch angle:</strong> Speed and scale. They already believe — show them what 100K creators in a pool vs manual outreach to 10 looks like. The 12h go-live against their current 6-week agency turnaround is the closer.</p>
+      </div>
+
+      <div class="card" style="border-color:rgba(232,255,71,0.2);">
+        <div class="card-title" style="color:var(--accent);">Level 3 — Heavy Creator Spenders</div>
+        <p class="card-body" style="font-size:12px;margin-bottom:10px;">Creator marketing is a core budget line. They have an in-house influencer team or a dedicated agency retainer. They're spending €50K+/month across platforms. They're not easily impressed — they need to see efficiency gains and better data, not a demo of basic features.</p>
+        <div style="border-top:1px solid var(--border);padding-top:10px;margin-top:4px;">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+            <div><div style="font-size:9px;color:var(--text-dim);font-family:'DM Mono',monospace;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:2px;">Sales Cycle</div><div style="font-size:12px;color:var(--text);">4–10 weeks</div></div>
+            <div><div style="font-size:9px;color:var(--text-dim);font-family:'DM Mono',monospace;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:2px;">First ACV</div><div style="font-size:12px;color:var(--text);">€20–50K+</div></div>
+            <div><div style="font-size:9px;color:var(--text-dim);font-family:'DM Mono',monospace;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:2px;">Close Rate</div><div style="font-size:12px;color:var(--yellow);">~25–35%</div></div>
+            <div><div style="font-size:9px;color:var(--text-dim);font-family:'DM Mono',monospace;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:2px;">Expansion Potential</div><div style="font-size:12px;color:var(--text);">Highest ACV</div></div>
+          </div>
+        </div>
+        <p style="font-size:11px;color:var(--text-dim);margin-top:10px;margin-bottom:0;line-height:1.5;"><strong style="color:var(--text-muted);">Pitch angle:</strong> CPM benchmarking and data. Lead with their current cost-per-creator vs CreatorScale CPM. Position as an efficiency layer alongside existing motion, not a replacement. Longer cycle but highest LTV.</p>
+      </div>
+    </div>
+
+    <div class="callout blue">
+      <strong>Why this changes the GTM motion in practice:</strong> Clay enrichment should score every inbound and outbound account for maturity level based on signals — job postings for influencer roles, agency relationships visible on LinkedIn, ad spend estimates from traffic tools. Level 2 accounts get fast-tracked to demo within 48 hours of first response. Level 1 accounts get the risk-reversal sequence with entry campaign framing. Level 3 accounts skip the standard entry pitch entirely and go straight to a CPM benchmark conversation. Same product, three completely different conversations.
+    </div>
+  </section>
+
+  <!-- 04 -->
+  <section class="section" id="phases">
+    <div class="section-header">
+      <span class="section-num">04</span>
+      <h2 class="section-title">3 Phases to €10M</h2>
+    </div>
+    <p style="margin-bottom:20px;">Each phase has a conservative revenue target. The €2–3M upside buffer is unlocked by event multipliers, faster expansion velocity, and UK contributing earlier. The plan reaches €10M without any optional event investments.</p>
+
+    <div class="phase open" onclick="this.classList.toggle('open')">
+      <div class="phase-header">
+        <span class="phase-badge badge-p1">Phase 1</span>
+        <span class="phase-title">Harvest & Weaponize — Build Repeatability</span>
+        <span class="phase-timeline">Now → Q3 2026 · Conservative: €4M · Upside: €4.5M</span>
+      </div>
+      <div class="phase-body"><div class="phase-inner">
+        <div class="phase-goal">Turn 100 existing campaigns into a precision acquisition machine. Extract signal before scaling outbound. Every initiative here is about evidence first, outreach second. <strong>Primary maturity target: Level 2 — brands already using creators.</strong> Fastest close cycle, highest efficiency, strongest early revenue signal.</div>
+        <div class="initiative">
+          <div class="initiative-title">🔬 Mine Attio for True ICP v2 <span class="tag tag-high">Week 1–2 · Priority</span></div>
+          <p class="initiative-body">Deep analysis of all campaign and advertiser data. Cluster by outcome: which profiles had highest completion rates, lowest operational touch, most repeat spend? Reweight the fit and intent scoring model based on actual outcomes — not theoretical weights. This output gates everything downstream. No outbound list gets built before this is done.</p>
+        </div>
+        <div class="initiative">
+          <div class="initiative-title">📊 Build the Case Study Arsenal <span class="tag tag-high">Week 2–4</span></div>
+          <p class="initiative-body">From 100 campaigns, extract 6 vertical-specific result cards. <strong>Beauty:</strong> 823K views, €18 CPM, 65 videos, 12h setup. <strong>Apps:</strong> 10K+ downloads, &lt;€0.20 CPI, 10x vs paid ads. <strong>Food:</strong> 1.4M views, 237 videos. <strong>Travel:</strong> 815K views, €12 CPM. <strong>Movie/Streaming:</strong> 600K views in 48h. Every cold email references one case study by name and number — not a generic claim.</p>
+        </div>
+        <div class="initiative">
+          <div class="initiative-title">🎯 Activate Named Persona List <span class="tag tag-high">Week 2–3</span></div>
+          <p class="initiative-body">The ICP persona table maps Subject Leads and Decision Takers with LinkedIn profiles across target verticals — beauty, apps, food, travel, and streaming brands in DACH. Build Clay + Instantly sequences segmented by vertical — beauty copy never looks like app copy. Each sequence opens with the relevant case study and ends with a low-commitment ask: "15 minutes to show you what [comparable brand] got in 12 hours."</p>
+        </div>
+        <div class="initiative">
+          <div class="initiative-title">📦 Define the Standard Entry Campaign <span class="tag tag-med">Week 3–4</span></div>
+          <p class="initiative-body">Package the safest first campaign as a defined offer: ~50 TikTok videos, DACH Nano/Micro creators, €10–15K budget, 12h setup, pay-per-result. Reduces decision friction and makes demos concrete. First campaigns must win — a successful first campaign is the most powerful sales tool for a second. Internal note: validate how the "free forever, no minimum" website positioning maps to the €10K+ minimum the sales motion targets. Resolve this messaging alignment in Week 1 before outbound begins.</p>
+        </div>
+        <div class="initiative">
+          <div class="initiative-title">⚡ Trigger-Based Outreach Setup <span class="tag tag-ops">Ongoing from Week 2</span></div>
+          <p class="initiative-body">Configure Apollo + Clay alerts for: funding rounds at Tier 0/1 target accounts, new CMO/Head of Marketing hires, product launches in beauty and app verticals. Trigger-activated sequences run as a separate stream from cold outbound. Hypothesis: trigger outreach outperforms cold 3x+. Measure and reallocate at Day 60.</p>
+        </div>
+        <div class="initiative">
+          <div class="initiative-title">🔄 Expansion Motion — Existing Accounts <span class="tag tag-high">Day 1 · Parallel Track</span></div>
+          <p class="initiative-body">This does not start after new logo acquisition is running — it starts on Day 1, in parallel. Every advertiser who has already run one campaign gets a structured post-campaign review within 7 days of campaign completion, a second campaign proposal within 30 days, and a QBR invitation once spending exceeds €15K/month. Expansion CAC is near zero. A €4M conservative Phase 1 target is not achievable through new outbound alone — expansion velocity from existing accounts is the second engine. Track expansion pipeline separately from new logo pipeline every week from Day 1.</p>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="phase" onclick="this.classList.toggle('open')">
+      <div class="phase-header">
+        <span class="phase-badge badge-p2">Phase 2</span>
+        <span class="phase-title">Build the Engine — Systematize & Expand</span>
+        <span class="phase-timeline">Q3 2026 → Q1 2027 · Conservative: €7M · Upside: €8.5M</span>
+      </div>
+      <div class="phase-body"><div class="phase-inner">
+        <div class="phase-goal">Make acquisition and expansion run without founder involvement in every deal. Two distinct pipeline acceleration events — May 2026 CreatorScale relaunch (rebrand) and feature launch — fire this phase. <strong>Maturity mix shifts:</strong> Level 2 remains core, Level 3 heavy spenders enter pipeline as expansion accounts deepen and case study volume builds credibility at that tier.</div>
+        <div class="initiative">
+          <div class="initiative-title">📈 Expansion is the Fastest Revenue <span class="tag tag-high">Priority · Ongoing</span></div>
+          <p class="initiative-body">Internal docs score "Probability to unlock more budget" at 9/10 importance. Operationalize this: every closed account enters a structured expansion sequence — post-campaign results review within 7 days, second campaign upsell within 30 days, quarterly business review for €20K+/month accounts. The referral ask happens on the QBR call. Target: every advertiser that runs one campaign runs three within 12 months. Expansion CAC is near zero.</p>
+        </div>
+        <div class="initiative">
+          <div class="initiative-title">🔧 Feature Launch Re-Engagement — Content Review & Creator Approval <span class="tag tag-med">Q2 2026</span></div>
+          <p class="initiative-body">Content review and creator approval features planned for Q2 2026 unlock a previously disqualified advertiser segment — brands requiring content pre-approval or creator pre-selection. Build this re-engagement list now. Every prospect disqualified for this reason gets a personal outreach when features ship: "The reason we couldn't work together no longer exists." Schedule this wave 2–4 weeks after the May 2026 relaunch so each event gets its own outreach moment and neither dilutes the other.</p>
+        </div>
+        <div class="initiative">
+          <div class="initiative-title">📱 Instagram Launch Re-Engagement <span class="tag tag-med">Mid-2026</span></div>
+          <p class="initiative-body">Instagram campaign launch is a GTM event, not just a product milestone. Every prospect that cited Instagram as a requirement gets personal outreach on launch week. Every existing customer gets an expansion proposal incorporating Instagram. Build this contact list now — don't scramble for it when the feature ships.</p>
+        </div>
+        <div class="initiative">
+          <div class="initiative-title">📐 Tiered Outbound Architecture <span class="tag tag-ops">Ongoing</span></div>
+          <p class="initiative-body"><strong>Tier 1 (Great Fit):</strong> High-touch, GTM lead-involved, fast-tracked to demo within 5 days of first response. <strong>Tier 2 (Good Fit):</strong> Automated 6-touch sequences via Instantly, vertical-specific copy, case study in every touchpoint. <strong>Tier 3 (Signal Watch):</strong> Apollo monitoring only — no manual effort until a trigger event fires.</p>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="phase" onclick="this.classList.toggle('open')">
+      <div class="phase-header">
+        <span class="phase-badge badge-p3">Phase 3</span>
+        <span class="phase-title">Scale & Defend — European Expansion</span>
+        <span class="phase-timeline">Q2 2027 → Q4 2027 · Conservative: €10M · Upside: €12–13M</span>
+      </div>
+      <div class="phase-body"><div class="phase-inner">
+        <div class="phase-goal">Repeatability at scale, UK expansion validated, inbound starting to contribute. <strong>€10M conservative is achievable without UK.</strong> UK contributing at ~15% of Phase 3 revenue + full event stack unlocked pushes to €12–13M upside. <strong>By Phase 3, Level 1 experimenters close faster</strong> — CreatorScale's social proof and case study depth removes their primary friction. All three maturity levels are now serviceable at scale.</div>
+        <div class="initiative">
+          <div class="initiative-title">🇬🇧 UK Expansion — Controlled Test <span class="tag tag-med">Q2 2027</span></div>
+          <p class="initiative-body">Pick 10–15 UK brands matching exact Great Fit profile — beauty, apps, FMCG. Run a controlled outbound sequence with DACH benchmarks as comparison. If conversion and campaign performance land within 20% of DACH → open the channel. Prerequisite: confirm UK creator base depth on the platform before outbound starts. This is a product dependency, not just a GTM decision.</p>
+        </div>
+        <div class="initiative">
+          <div class="initiative-title">🔬 Double Down / Kill Decision <span class="tag tag-high">Q2 2027</span></div>
+          <p class="initiative-body">By mid-2027, 18+ months of new campaign data exists. Which channels produced highest LTV? Which verticals close fastest? Which persona sequences convert better? Kill the bottom 30% of activities by efficiency. Double the top 20%. This is the most important strategic decision point in the plan — ruthless prioritization over portfolio thinking.</p>
+        </div>
+        <div class="initiative">
+          <div class="initiative-title">📥 Inbound as Emerging Moat <span class="tag tag-ops">Q3–Q4 2027</span></div>
+          <p class="initiative-body">If the community and content motions from Phase 2 have run 12+ months, inbound should contribute meaningfully. Target: 20–25% of new pipeline is inbound or referral by Q4 2027. CreatorScale's pay-per-result model is already inbound-friendly — no barrier to starting. It needs a consistent content engine pointing at it.</p>
+        </div>
+      </div></div>
+    </div>
+  </section>
+
+  <!-- 05 -->
+  <section class="section" id="demo">
+    <div class="section-header">
+      <span class="section-num">05</span>
+      <h2 class="section-title">Demo Process</h2>
+    </div>
+    <p>Four beats, in this order — never rearranged. The sequence is designed to answer the prospect's mental questions in the order they actually ask them.</p>
+    <div class="cards two">
+      <div class="card">
+        <div class="card-icon">①</div>
+        <div class="card-title">Lead with Their Vertical's Proof</div>
+        <p class="card-body">Open with the case study from their exact industry — specific numbers, specific brand. Don't show the platform first. Show the outcome first. The question in their mind before they care about features is: "does this actually work for brands like mine?"</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">②</div>
+        <div class="card-title">Show the Speed Advantage</div>
+        <p class="card-body">Walk through the 12h go-live reality. No creator negotiations, no outreach, no casting. Brief once, hundreds of creators see it, videos start coming in. The sharpest contrast to how they currently run influencer campaigns — manual, slow, expensive per creator.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">③</div>
+        <div class="card-title">Anchor on Risk Reversal</div>
+        <p class="card-body">Pay-per-result. No monthly fees. No contracts. Only pay when content hits target views. Decline videos you don't like — free of charge. The risk profile for the advertiser is genuinely low. Make this explicit — most competitors charge upfront regardless of outcome.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">④</div>
+        <div class="card-title">Close with the Entry Offer</div>
+        <p class="card-body">Propose the Standard Entry Campaign: ~50 TikTok videos, DACH creators, €10–15K budget. Frame it as: "Low risk, real results, and you'll have something concrete to bring back to your team." Make it easy to say yes in the room.</p>
+      </div>
+    </div>
+    <div class="callout red">
+      <strong>Current product constraint to handle honestly in demos:</strong> Content pre-approval and creator pre-selection are not live until Q2 2026. If a prospect asks about these capabilities, be honest about the timeline — frame it as a near-term unlock, not a gap. Overselling current capabilities is a churn accelerant, not a sales tactic.
+    </div>
+  </section>
+
+  <!-- 06 -->
+  <section class="section" id="rebrand">
+    <div class="section-header">
+      <span class="section-num">06</span>
+      <h2 class="section-title">The Platform Relaunch as a Pipeline Event</h2>
+    </div>
+    <div class="callout orange">
+      <strong>A relaunch is the single best outreach trigger of the year.</strong> It gives permission to contact everyone who ever said no, every warm lead who went cold, every past advertiser. "CreatorScale just relaunched — here's what that means for you" is one of the highest-converting outbound triggers that exists. It needs to be planned as a GTM campaign, not announced as a press release.<br><br>
+      <strong>Critical sequencing note:</strong> The content review and creator approval features are also targeted for Q2 2026. These should land as a separate wave 2–4 weeks after the relaunch — not simultaneously. Two major announcements competing for attention dilute both. Each deserves its own pipeline spike and its own outreach wave.
+    </div>
+    <div class="cards two">
+      <div class="card">
+        <div class="card-title">6 Weeks Before Launch</div>
+        <p class="card-body">Build the re-engagement list: every cold prospect, every past advertiser, every warm contact. Segment by vertical. Draft "here's what's new for your industry" messaging. Pre-schedule outreach sequences to fire on launch day.</p>
+      </div>
+      <div class="card">
+        <div class="card-title">Launch Week</div>
+        <p class="card-body">Coordinated outreach wave across email + LinkedIn. Message framing: not "we changed our name" — but "CreatorScale is now the dedicated brand platform, and here's what that means for [their vertical] specifically." Anchored to real campaign numbers.</p>
+      </div>
+      <div class="card">
+        <div class="card-title">Weeks 2–3 Post-Launch</div>
+        <p class="card-body">Follow-up sequence for non-responders. Demo offers framed around what's new. This is the highest-density demo booking window of the year — treat it as a sprint with a hard end date.</p>
+      </div>
+      <div class="card">
+        <div class="card-title">Weeks 4–6 — Feature Wave</div>
+        <p class="card-body">2–4 weeks after the relaunch settles, the content review and creator approval feature announcement fires as a second wave. New brand moment, then new capability moment — sequenced deliberately, not simultaneous.</p>
+      </div>
+    </div>
+    <div class="callout blue">
+      <strong>Example relaunch outreach hook:</strong><br>
+      "You may have come across us before — or heard of the platform through the creator side. We've now built a dedicated brand advertiser platform. In the last 100 campaigns we ran for brands like [relevant vertical example], we generated [specific result]. We're relaunching with a sharper focus on [their industry]. Worth 15 minutes?"
+    </div>
+  </section>
+
+  <!-- 07 -->
+  <section class="section" id="events">
+    <div class="section-header">
+      <span class="section-num">07</span>
+      <h2 class="section-title">In-Person Strategy — Optional Multipliers</h2>
+    </div>
+    <div class="callout">
+      <strong>The €10M path works without a single event.</strong> In-person is the highest-ROI channel when the revenue justifies it — confirmed by the founding team. But no event is on the critical path. Every event below is milestone-gated with three participation modes at different cost levels. The decision to upgrade from visitor to exhibitor or speaker is made when the milestone is hit — not before.
+    </div>
+    <div class="cards three" style="margin-bottom:20px;">
+      <div class="card">
+        <div class="card-title"><span class="event-mode mode-visitor" style="display:inline-block;font-size:10px;padding:2px 7px;border-radius:3px;font-family:'DM Mono',monospace;background:rgba(128,128,142,0.12);color:var(--text-muted);">Visitor</span> €0–600</div>
+        <p class="card-body">2 team members. Pre-booked 1:1 meetings with target accounts. No booth. Some events — including EBE Berlin — are free to attend as a visitor, enabling pure networking at zero cost. Always the fallback at any revenue level.</p>
+      </div>
+      <div class="card">
+        <div class="card-title"><span class="event-mode mode-exhibitor" style="display:inline-block;font-size:10px;padding:2px 7px;border-radius:3px;font-family:'DM Mono',monospace;background:rgba(71,197,255,0.1);color:var(--accent3);">Exhibitor</span> €6–25K</div>
+        <p class="card-body">Branded booth. Lead capture. CreatorScale visible in the room. Unlocked at specific revenue milestones. Berlin events significantly cheaper — zero travel cost.</p>
+      </div>
+      <div class="card">
+        <div class="card-title"><span class="event-mode mode-speaker" style="display:inline-block;font-size:10px;padding:2px 7px;border-radius:3px;font-family:'DM Mono',monospace;background:rgba(232,255,71,0.1);color:var(--accent);">Speaker</span> Apply 6mo ahead</div>
+        <p class="card-body">Stage slot = maximum credibility. Talk: "How 100 Creator Campaigns Generated 37M+ Views in DACH." Apply when milestone is hit — lead time required.</p>
+      </div>
+    </div>
+    <div class="event-table-wrap">
+      <table>
+        <thead>
+          <tr><th>Event</th><th>When</th><th>Est. Cost</th><th>Visitor</th><th>Exhibitor unlocks at</th><th>Speaker unlocks at</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Own Brand Event · Berlin</strong><br><span style="font-size:11px;color:var(--text-muted);">Invite-only · 40–60 brands + creators</span></td>
+            <td class="num">Q3 2026</td><td class="num">€6–12K</td>
+            <td style="color:var(--text-muted);font-size:12px;">You are the host</td>
+            <td><span style="font-size:11px;background:rgba(71,197,255,0.1);color:var(--accent3);padding:2px 7px;border-radius:3px;font-family:'DM Mono',monospace;">€2.5M run rate</span></td>
+            <td style="color:var(--text-dim);font-size:12px;">N/A</td>
+          </tr>
+          <tr>
+            <td><strong>DMEXCO · Cologne</strong><br><span style="font-size:11px;color:var(--text-muted);">Sept 23–24, 2026 · 40K attendees</span></td>
+            <td class="num">Sept 2026</td><td class="num">€10–17K</td>
+            <td><span style="font-size:11px;background:rgba(128,128,142,0.12);color:var(--text-muted);padding:2px 7px;border-radius:3px;font-family:'DM Mono',monospace;">Always</span></td>
+            <td><span style="font-size:11px;background:rgba(71,197,255,0.1);color:var(--accent3);padding:2px 7px;border-radius:3px;font-family:'DM Mono',monospace;">€3M run rate</span></td>
+            <td><span style="font-size:11px;background:rgba(232,255,71,0.1);color:var(--accent);padding:2px 7px;border-radius:3px;font-family:'DM Mono',monospace;">€5M run rate</span></td>
+          </tr>
+          <tr>
+            <td><strong>E-Commerce Berlin Expo</strong><br><span style="font-size:11px;color:var(--text-muted);">Feb 17–18, 2027 · 14K visitors · 30 countries</span></td>
+            <td class="num">Feb 2027</td><td class="num">€6–12K*</td>
+            <td><span style="font-size:11px;background:rgba(128,128,142,0.12);color:var(--text-muted);padding:2px 7px;border-radius:3px;font-family:'DM Mono',monospace;">Always</span></td>
+            <td><span style="font-size:11px;background:rgba(71,197,255,0.1);color:var(--accent3);padding:2px 7px;border-radius:3px;font-family:'DM Mono',monospace;">€5M run rate</span></td>
+            <td><span style="font-size:11px;background:rgba(232,255,71,0.1);color:var(--accent);padding:2px 7px;border-radius:3px;font-family:'DM Mono',monospace;">€7M run rate</span></td>
+          </tr>
+          <tr>
+            <td><strong>OMR Hamburg</strong><br><span style="font-size:11px;color:var(--text-muted);">May 2027 · 67K attendees · DACH marketing scene</span></td>
+            <td class="num">May 2027</td><td class="num">€19–25K</td>
+            <td><span style="font-size:11px;background:rgba(128,128,142,0.12);color:var(--text-muted);padding:2px 7px;border-radius:3px;font-family:'DM Mono',monospace;">Always</span></td>
+            <td><span style="font-size:11px;background:rgba(71,197,255,0.1);color:var(--accent3);padding:2px 7px;border-radius:3px;font-family:'DM Mono',monospace;">€7M run rate</span></td>
+            <td><span style="font-size:11px;background:rgba(232,255,71,0.1);color:var(--accent);padding:2px 7px;border-radius:3px;font-family:'DM Mono',monospace;">€9M run rate</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:11px;color:var(--text-dim);margin-top:-4px;">*EBE Berlin is the cheapest option — Berlin location means near-zero travel cost for the team. DMEXCO Young Innovators Program (BMWK government subsidy) may reduce booth costs 30–50% — CreatorScale likely qualifies as a company under 50 employees and under €10M turnover.</p>
+    <div class="callout blue" style="margin-top:20px;">
+      <strong>Why the Own Brand Event comes first:</strong> Highest ROI per euro because CreatorScale controls guest list, narrative, and follow-up. 40–60 people in Berlin — brands and creators in the same room — creates deal velocity no cold email replicates. Brands meeting creators in person accelerates trust and shortens sales cycles. One well-executed evening event produces more qualified pipeline than 200 cold emails. EBE 2027 is the natural Phase 3 opener if run rate hits €5M — February timing catches brands at annual budget decision time, not mid-execution.
+    </div>
+  </section>
+
+  <!-- 08 -->
+  <section class="section" id="advocates">
+    <div class="section-header">
+      <span class="section-num">08</span>
+      <h2 class="section-title">Customer Advocates — How It Works in Practice</h2>
+    </div>
+    <p>Turning customers into advocates is not a concept — it's a sequence of specific actions at specific moments. One vocal CMO in the DACH marketing community is worth 50 cold emails in trust and conversion rate.</p>
+    <div class="cards two">
+      <div class="card">
+        <div class="card-icon">①</div>
+        <div class="card-title">The Direct Ask — Post-Campaign Review</div>
+        <p class="card-body">7 days after campaign ends, on the results review call: "These numbers are strong — would you be open to sharing them in a short LinkedIn post or a 20-minute case study conversation?" Ask directly. Most people who say yes wouldn't have volunteered unprompted.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">②</div>
+        <div class="card-title">Make It Effortless — Draft First</div>
+        <p class="card-body">If they say yes, draft the LinkedIn post for them — their voice, their numbers, their brand. Send it for approval. They edit and publish. Removing the effort barrier is what converts intent into action.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">③</div>
+        <div class="card-title">The Referral Ask — QBR Moment</div>
+        <p class="card-body">On every QBR call for accounts spending €20K+/month: "Who else in your network is actively spending on creator marketing right now?" A warm intro from a satisfied customer closes faster than any sequence.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">④</div>
+        <div class="card-title">Event Amplification</div>
+        <p class="card-body">Invite 2–3 successful customers to speak at the own brand event. Peers convincing peers in the same room is the most trusted format that exists. Serves the customer (visibility) and CreatorScale (third-party proof) simultaneously.</p>
+      </div>
+    </div>
+    <h3>LinkedIn Content Motion</h3>
+    <p>The GTM lead's role is intelligence provider, not publisher. Campaign performance data, pattern insights from 100+ campaigns, and strategic narrative angles get produced by the GTM function and handed to the founding team for distribution decisions. Who posts, in whose voice, and on what cadence is an internal alignment to make with the founding team — but the content pipeline should not wait for that decision to be made. Produce the insights regardless; align on distribution separately.</p>
+  </section>
+
+  <!-- 09 -->
+  <section class="section" id="architecture">
+    <div class="section-header">
+      <span class="section-num">09</span>
+      <h2 class="section-title">GTM Tool Stack</h2>
+    </div>
+    <div class="callout orange">
+      <strong>The GTM loop:</strong> Trigger → Evidence → Demo → Close → Expand → Refer → Repeat. It's not a funnel — it's a self-correcting loop. Every closed deal feeds back into the fit and intent scoring model. Every lost deal feeds back into the sequence logic. The system gets smarter every week without requiring manual analysis.
+    </div>
+
+    <div class="tools">
+      <div class="tool"><div class="tool-icon">🔍</div><div><div class="tool-name">Apollo</div><p class="tool-use">Account discovery and monitoring of target companies and buying signals.</p></div></div>
+      <div class="tool"><div class="tool-icon">💼</div><div><div class="tool-name">LinkedIn Sales Navigator</div><p class="tool-use">Persona mapping and relationship discovery within target accounts.</p></div></div>
+      <div class="tool"><div class="tool-icon">🧱</div><div><div class="tool-name">Clay</div><p class="tool-use">Data enrichment and signal aggregation feeding the dual-score qualification model.</p></div></div>
+      <div class="tool"><div class="tool-icon">🤖</div><div><div class="tool-name">Claude</div><p class="tool-use">Qualitative intelligence layer interpreting signals, generating outreach angles, analyzing call transcripts, and extracting patterns from outcomes.</p></div></div>
+      <div class="tool"><div class="tool-icon">⚡</div><div><div class="tool-name">Instantly</div><p class="tool-use">Outbound execution engine managing multi-touch outreach sequences.</p></div></div>
+      <div class="tool"><div class="tool-icon">🗄️</div><div><div class="tool-name">Attio</div><p class="tool-use">CRM system of record handling pipeline management, routing logic, and forecasting.</p></div></div>
+      <div class="tool tool-wide"><div class="tool-icon">🔀</div><div><div class="tool-name">n8n</div><p class="tool-use">Workflow automation layer connecting tools that don't natively integrate — specifically: CreatorScale platform campaign completion → Attio expansion task trigger, and Instantly hot reply → Slack GTM lead alert.</p></div></div>
+    </div>
+  </section>
+
+  <!-- 09b -->
+  <section class="section" id="gtmengine" style="padding-top:0;margin-top:-8px;">
+    <div style="padding:20px 24px;background:rgba(183,138,255,0.05);border:1px solid rgba(183,138,255,0.2);border-radius:10px;">
+      <p style="font-size:13px;color:var(--text-muted);margin:0 0 12px 0;">The tool stack above represents the operational components of the GTM engine. The complete signal-driven acquisition architecture — covering dual-score qualification, routing logic, Claude agent roles, pipeline forecasting, and self-improvement cadence — is illustrated in the linked system diagram.</p>
+      <a href="#" onclick="document.getElementById('arch-overlay').style.display='flex';return false;" style="display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:500;color:#b78aff;text-decoration:none;font-family:'DM Mono',monospace;letter-spacing:0.03em;padding:8px 14px;border:1px solid rgba(183,138,255,0.3);border-radius:6px;background:rgba(183,138,255,0.06);transition:all 0.15s;" onmouseover="this.style.background='rgba(183,138,255,0.14)';this.style.borderColor='rgba(183,138,255,0.5)';this.style.color='#d4b0ff'" onmouseout="this.style.background='rgba(183,138,255,0.06)';this.style.borderColor='rgba(183,138,255,0.3)';this.style.color='#b78aff'">↗ View Full GTM Engine Architecture</a>
+<div id="arch-overlay" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;z-index:9999;flex-direction:column;background:#000;">
+  <div style="padding:10px 16px;background:#111;display:flex;justify-content:flex-end;">
+    <button onclick="document.getElementById('arch-overlay').style.display='none'" style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.2);color:#fff;padding:6px 14px;border-radius:6px;cursor:pointer;font-size:13px;">← Back</button>
+  </div>
+  <iframe src="data:text/html;base64,PCFET0NUWVBFIGh0bWw+CjxodG1sIGxhbmc9ImVuIj4KPGhlYWQ+CjxtZXRhIGNoYXJzZXQ9IlVURi04Ij4KPG1ldGEgbmFtZT0idmlld3BvcnQiIGNvbnRlbnQ9IndpZHRoPWRldmljZS13aWR0aCwgaW5pdGlhbC1zY2FsZT0xLjAiPgo8dGl0bGU+V2VQdXNoIEdUTSBFbmdpbmUgQXJjaGl0ZWN0dXJlPC90aXRsZT4KPGxpbmsgaHJlZj0iaHR0cHM6Ly9mb250cy5nb29nbGVhcGlzLmNvbS9jc3MyP2ZhbWlseT1ETStNb25vOndnaHRAMzAwOzQwMDs1MDAmZmFtaWx5PVN5bmU6d2dodEA0MDA7NjAwOzcwMDs4MDAmZGlzcGxheT1zd2FwIiByZWw9InN0eWxlc2hlZXQiPgo8c3R5bGU+CiAgKiwgKjo6YmVmb3JlLCAqOjphZnRlciB7IGJveC1zaXppbmc6IGJvcmRlci1ib3g7IG1hcmdpbjogMDsgcGFkZGluZzogMDsgfQoKICA6cm9vdCB7CiAgICAtLWJnOiAgICAgICAgIzBhMGEwZjsKICAgIC0tc3VyZmFjZTogICAjMTExMTE4OwogICAgLS1zdXJmYWNlMjogICMxNjE2MWY7CiAgICAtLWJvcmRlcjogICAgcmdiYSgyNTUsMjU1LDI1NSwwLjA3KTsKICAgIC0tYm9yZGVyLWxpZ2h0OiByZ2JhKDI1NSwyNTUsMjU1LDAuMTIpOwoKICAgIC8qIGNvbG9yIHN5c3RlbSAqLwogICAgLS1ncmVlbjogICAgICMzZGRjODQ7CiAgICAtLWdyZWVuLWRpbTogcmdiYSg2MSwyMjAsMTMyLDAuMTIpOwogICAgLS1ncmVlbi1iOiAgIHJnYmEoNjEsMjIwLDEzMiwwLjI1KTsKCiAgICAtLXllbGxvdzogICAgI2YwZTA0MDsKICAgIC0teWVsbG93LWRpbTogcmdiYSgyNDAsMjI0LDY0LDAuMSk7CiAgICAtLXllbGxvdy1iOiAgcmdiYSgyNDAsMjI0LDY0LDAuMjUpOwoKICAgIC0tb3JhbmdlOiAgICAjZmY3MDQzOwogICAgLS1vcmFuZ2UtZGltOiByZ2JhKDI1NSwxMTIsNjcsMC4xKTsKICAgIC0tb3JhbmdlLWI6ICByZ2JhKDI1NSwxMTIsNjcsMC4yNSk7CgogICAgLS1ibHVlOiAgICAgICM0N2M1ZmY7CiAgICAtLWJsdWUtZGltOiAgcmdiYSg3MSwxOTcsMjU1LDAuMSk7CiAgICAtLWJsdWUtYjogICAgcmdiYSg3MSwxOTcsMjU1LDAuMjUpOwoKICAgIC0tcmVkOiAgICAgICAjZmY0ZjZhOwogICAgLS1yZWQtZGltOiAgIHJnYmEoMjU1LDc5LDEwNiwwLjEpOwogICAgLS1yZWQtYjogICAgIHJnYmEoMjU1LDc5LDEwNiwwLjI1KTsKCiAgICAtLXB1cnBsZTogICAgI2I3OGFmZjsKICAgIC0tcHVycGxlLWRpbTogcmdiYSgxODMsMTM4LDI1NSwwLjEpOwogICAgLS1wdXJwbGUtYjogIHJnYmEoMTgzLDEzOCwyNTUsMC4yNSk7CgogICAgLS10ZXh0OiAgICAgICNmMGYwZjQ7CiAgICAtLXRleHQtZGltOiAgIzdhN2E5MDsKICAgIC0tdGV4dC1tdXRlZDojNGE0YTYwOwogICAgLS1tb25vOiAnRE0gTW9ubycsIG1vbm9zcGFjZTsKICAgIC0tZGlzcGxheTogJ1N5bmUnLCBzYW5zLXNlcmlmOwogIH0KCiAgYm9keSB7CiAgICBiYWNrZ3JvdW5kOiB2YXIoLS1iZyk7CiAgICBjb2xvcjogdmFyKC0tdGV4dCk7CiAgICBmb250LWZhbWlseTogdmFyKC0tbW9ubyk7CiAgICBmb250LXNpemU6IDEycHg7CiAgICBsaW5lLWhlaWdodDogMS40OwogICAgbWluLWhlaWdodDogMTAwdmg7CiAgICBwYWRkaW5nOiAzMnB4IDI0cHggNjBweDsKICB9CgogIC8qIOKUgOKUgCBIRUFERVIg4pSA4pSAICovCiAgLmhlYWRlciB7CiAgICBtYXgtd2lkdGg6IDEzMDBweDsKICAgIG1hcmdpbjogMCBhdXRvIDQwcHg7CiAgICBkaXNwbGF5OiBmbGV4OwogICAgYWxpZ24taXRlbXM6IGZsZXgtZW5kOwogICAganVzdGlmeS1jb250ZW50OiBzcGFjZS1iZXR3ZWVuOwogICAgcGFkZGluZy1ib3R0b206IDIwcHg7CiAgICBib3JkZXItYm90dG9tOiAxcHggc29saWQgdmFyKC0tYm9yZGVyKTsKICB9CiAgLmhlYWRlci1sZWZ0IGgxIHsKICAgIGZvbnQtZmFtaWx5OiB2YXIoLS1kaXNwbGF5KTsKICAgIGZvbnQtc2l6ZTogMjJweDsKICAgIGZvbnQtd2VpZ2h0OiA4MDA7CiAgICBsZXR0ZXItc3BhY2luZzogLTAuMDJlbTsKICAgIG1hcmdpbi1ib3R0b206IDRweDsKICB9CiAgLmhlYWRlci1sZWZ0IHAgewogICAgZm9udC1zaXplOiAxMXB4OwogICAgY29sb3I6IHZhcigtLXRleHQtZGltKTsKICAgIGxldHRlci1zcGFjaW5nOiAwLjA1ZW07CiAgICB0ZXh0LXRyYW5zZm9ybTogdXBwZXJjYXNlOwogIH0KICAubGVnZW5kIHsKICAgIGRpc3BsYXk6IGZsZXg7CiAgICBnYXA6IDE0cHg7CiAgICBhbGlnbi1pdGVtczogY2VudGVyOwogICAgZmxleC13cmFwOiB3cmFwOwogIH0KICAubGVnIHsgZGlzcGxheTogZmxleDsgYWxpZ24taXRlbXM6IGNlbnRlcjsgZ2FwOiA1cHg7IGZvbnQtc2l6ZTogMTBweDsgY29sb3I6IHZhcigtLXRleHQtZGltKTsgbGV0dGVyLXNwYWNpbmc6IDAuMDRlbTsgdGV4dC10cmFuc2Zvcm06IHVwcGVyY2FzZTsgfQogIC5sZWctZG90IHsgd2lkdGg6IDhweDsgaGVpZ2h0OiA4cHg7IGJvcmRlci1yYWRpdXM6IDJweDsgfQoKICAvKiDilIDilIAgQ0FOVkFTIOKUgOKUgCAqLwogIC5jYW52YXMgewogICAgbWF4LXdpZHRoOiAxMzAwcHg7CiAgICBtYXJnaW46IDAgYXV0bzsKICAgIGRpc3BsYXk6IGZsZXg7CiAgICBmbGV4LWRpcmVjdGlvbjogY29sdW1uOwogICAgZ2FwOiAwOwogIH0KCiAgLyog4pSA4pSAIFNUQUdFIOKUgOKUgCAqLwogIC5zdGFnZSB7CiAgICBkaXNwbGF5OiBncmlkOwogICAgZ3JpZC10ZW1wbGF0ZS1jb2x1bW5zOiAxNDBweCAxZnI7CiAgICBnYXA6IDA7CiAgICBwb3NpdGlvbjogcmVsYXRpdmU7CiAgfQogIC5zdGFnZSArIC5zdGFnZSB7CiAgICBtYXJnaW4tdG9wOiAwOwogIH0KCiAgLnN0YWdlLWxhYmVsIHsKICAgIGRpc3BsYXk6IGZsZXg7CiAgICBmbGV4LWRpcmVjdGlvbjogY29sdW1uOwogICAganVzdGlmeS1jb250ZW50OiBjZW50ZXI7CiAgICBhbGlnbi1pdGVtczogZmxleC1lbmQ7CiAgICBwYWRkaW5nOiAyMHB4IDE4cHggMjBweCAwOwogICAgYm9yZGVyLXJpZ2h0OiAxcHggc29saWQgdmFyKC0tYm9yZGVyKTsKICAgIHBvc2l0aW9uOiByZWxhdGl2ZTsKICB9CiAgLnN0YWdlLWxhYmVsOjphZnRlciB7CiAgICBjb250ZW50OiAnJzsKICAgIHBvc2l0aW9uOiBhYnNvbHV0ZTsKICAgIHJpZ2h0OiAtNXB4OwogICAgdG9wOiA1MCU7CiAgICB0cmFuc2Zvcm06IHRyYW5zbGF0ZVkoLTUwJSk7CiAgICB3aWR0aDogOXB4OwogICAgaGVpZ2h0OiA5cHg7CiAgICBib3JkZXItcmFkaXVzOiA1MCU7CiAgICBiYWNrZ3JvdW5kOiB2YXIoLS1ib3JkZXItbGlnaHQpOwogICAgYm9yZGVyOiAxcHggc29saWQgdmFyKC0tYm9yZGVyLWxpZ2h0KTsKICB9CiAgLnN0YWdlLW51bSB7CiAgICBmb250LXNpemU6IDlweDsKICAgIGxldHRlci1zcGFjaW5nOiAwLjE1ZW07CiAgICB0ZXh0LXRyYW5zZm9ybTogdXBwZXJjYXNlOwogICAgY29sb3I6IHZhcigtLXRleHQtbXV0ZWQpOwogICAgbWFyZ2luLWJvdHRvbTogM3B4OwogIH0KICAuc3RhZ2UtbmFtZSB7CiAgICBmb250LWZhbWlseTogdmFyKC0tZGlzcGxheSk7CiAgICBmb250LXNpemU6IDExcHg7CiAgICBmb250LXdlaWdodDogNzAwOwogICAgdGV4dC1hbGlnbjogcmlnaHQ7CiAgICBsaW5lLWhlaWdodDogMS4zOwogICAgdGV4dC10cmFuc2Zvcm06IHVwcGVyY2FzZTsKICAgIGxldHRlci1zcGFjaW5nOiAwLjA0ZW07CiAgfQoKICAuc3RhZ2UtYm9keSB7CiAgICBwYWRkaW5nOiAyMHB4IDAgMjBweCAyNHB4OwogICAgZGlzcGxheTogZmxleDsKICAgIGZsZXgtZGlyZWN0aW9uOiBjb2x1bW47CiAgICBnYXA6IDEwcHg7CiAgfQoKICAvKiDilIDilIAgUk9XIOKUgOKUgCAqLwogIC5yb3cgewogICAgZGlzcGxheTogZmxleDsKICAgIGFsaWduLWl0ZW1zOiBjZW50ZXI7CiAgICBnYXA6IDZweDsKICAgIGZsZXgtd3JhcDogd3JhcDsKICB9CgogIC8qIOKUgOKUgCBOT0RFIOKUgOKUgCAqLwogIC5ub2RlIHsKICAgIGJvcmRlci1yYWRpdXM6IDZweDsKICAgIHBhZGRpbmc6IDlweCAxM3B4OwogICAgYm9yZGVyOiAxcHggc29saWQ7CiAgICBwb3NpdGlvbjogcmVsYXRpdmU7CiAgICB0cmFuc2l0aW9uOiBmaWx0ZXIgMC4yczsKICB9CiAgLm5vZGU6aG92ZXIgeyBmaWx0ZXI6IGJyaWdodG5lc3MoMS4xNSk7IH0KCiAgLm5vZGUuZ3JlZW4gIHsgYmFja2dyb3VuZDogdmFyKC0tZ3JlZW4tZGltKTsgIGJvcmRlci1jb2xvcjogdmFyKC0tZ3JlZW4tYik7ICB9CiAgLm5vZGUueWVsbG93IHsgYmFja2dyb3VuZDogdmFyKC0teWVsbG93LWRpbSk7IGJvcmRlci1jb2xvcjogdmFyKC0teWVsbG93LWIpOyB9CiAgLm5vZGUub3JhbmdlIHsgYmFja2dyb3VuZDogdmFyKC0tb3JhbmdlLWRpbSk7IGJvcmRlci1jb2xvcjogdmFyKC0tb3JhbmdlLWIpOyB9CiAgLm5vZGUuYmx1ZSAgIHsgYmFja2dyb3VuZDogdmFyKC0tYmx1ZS1kaW0pOyAgIGJvcmRlci1jb2xvcjogdmFyKC0tYmx1ZS1iKTsgICB9CiAgLm5vZGUucmVkICAgIHsgYmFja2dyb3VuZDogdmFyKC0tcmVkLWRpbSk7ICAgICBib3JkZXItY29sb3I6IHZhcigtLXJlZC1iKTsgICAgfQogIC5ub2RlLnB1cnBsZSB7IGJhY2tncm91bmQ6IHZhcigtLXB1cnBsZS1kaW0pOyAgYm9yZGVyLWNvbG9yOiB2YXIoLS1wdXJwbGUtYik7IH0KICAubm9kZS5uZXV0cmFsIHsgYmFja2dyb3VuZDogdmFyKC0tc3VyZmFjZTIpOyBib3JkZXItY29sb3I6IHZhcigtLWJvcmRlci1saWdodCk7IH0KCiAgLm5vZGUtdG9vbCB7CiAgICBmb250LXNpemU6IDhweDsKICAgIGxldHRlci1zcGFjaW5nOiAwLjEyZW07CiAgICB0ZXh0LXRyYW5zZm9ybTogdXBwZXJjYXNlOwogICAgbWFyZ2luLWJvdHRvbTogMnB4OwogICAgb3BhY2l0eTogMC43OwogIH0KICAubm9kZS5ncmVlbiAgLm5vZGUtdG9vbCB7IGNvbG9yOiB2YXIoLS1ncmVlbik7IH0KICAubm9kZS55ZWxsb3cgLm5vZGUtdG9vbCB7IGNvbG9yOiB2YXIoLS15ZWxsb3cpOyB9CiAgLm5vZGUub3JhbmdlIC5ub2RlLXRvb2wgeyBjb2xvcjogdmFyKC0tb3JhbmdlKTsgfQogIC5ub2RlLmJsdWUgICAubm9kZS10b29sIHsgY29sb3I6IHZhcigtLWJsdWUpOyB9CiAgLm5vZGUucmVkICAgIC5ub2RlLXRvb2wgeyBjb2xvcjogdmFyKC0tcmVkKTsgfQogIC5ub2RlLnB1cnBsZSAubm9kZS10b29sIHsgY29sb3I6IHZhcigtLXB1cnBsZSk7IH0KICAubm9kZS5uZXV0cmFsIC5ub2RlLXRvb2wgeyBjb2xvcjogdmFyKC0tdGV4dC1kaW0pOyB9CgogIC5ub2RlLXRpdGxlIHsKICAgIGZvbnQtc2l6ZTogMTFweDsKICAgIGZvbnQtd2VpZ2h0OiA1MDA7CiAgICBsaW5lLWhlaWdodDogMS4zOwogIH0KICAubm9kZS5ncmVlbiAgLm5vZGUtdGl0bGUgeyBjb2xvcjogdmFyKC0tZ3JlZW4pOyB9CiAgLm5vZGUueWVsbG93IC5ub2RlLXRpdGxlIHsgY29sb3I6IHZhcigtLXllbGxvdyk7IH0KICAubm9kZS5vcmFuZ2UgLm5vZGUtdGl0bGUgeyBjb2xvcjogdmFyKC0tb3JhbmdlKTsgfQogIC5ub2RlLmJsdWUgICAubm9kZS10aXRsZSB7IGNvbG9yOiB2YXIoLS1ibHVlKTsgfQogIC5ub2RlLnJlZCAgICAubm9kZS10aXRsZSB7IGNvbG9yOiB2YXIoLS1yZWQpOyB9CiAgLm5vZGUucHVycGxlIC5ub2RlLXRpdGxlIHsgY29sb3I6IHZhcigtLXB1cnBsZSk7IH0KICAubm9kZS5uZXV0cmFsIC5ub2RlLXRpdGxlIHsgY29sb3I6IHZhcigtLXRleHQpOyB9CgogIC5ub2RlLXN1YiB7CiAgICBmb250LXNpemU6IDEwcHg7CiAgICBjb2xvcjogdmFyKC0tdGV4dC1kaW0pOwogICAgbWFyZ2luLXRvcDogNHB4OwogICAgbGluZS1oZWlnaHQ6IDEuNDsKICB9CgogIC5ub2RlLXRhZ3MgewogICAgZGlzcGxheTogZmxleDsKICAgIGZsZXgtd3JhcDogd3JhcDsKICAgIGdhcDogM3B4OwogICAgbWFyZ2luLXRvcDogNXB4OwogIH0KICAubm9kZS10YWcgewogICAgZm9udC1zaXplOiA5cHg7CiAgICBwYWRkaW5nOiAxcHggNXB4OwogICAgYm9yZGVyLXJhZGl1czogM3B4OwogICAgYm9yZGVyOiAxcHggc29saWQ7CiAgICBvcGFjaXR5OiAwLjc1OwogICAgbGV0dGVyLXNwYWNpbmc6IDAuMDNlbTsKICB9CiAgLmdyZWVuIC5ub2RlLXRhZyAgeyBib3JkZXItY29sb3I6IHZhcigtLWdyZWVuLWIpOyAgY29sb3I6IHZhcigtLWdyZWVuKTsgfQogIC55ZWxsb3cgLm5vZGUtdGFnIHsgYm9yZGVyLWNvbG9yOiB2YXIoLS15ZWxsb3ctYik7IGNvbG9yOiB2YXIoLS15ZWxsb3cpOyB9CiAgLm9yYW5nZSAubm9kZS10YWcgeyBib3JkZXItY29sb3I6IHZhcigtLW9yYW5nZS1iKTsgY29sb3I6IHZhcigtLW9yYW5nZSk7IH0KICAuYmx1ZSAubm9kZS10YWcgICB7IGJvcmRlci1jb2xvcjogdmFyKC0tYmx1ZS1iKTsgICBjb2xvcjogdmFyKC0tYmx1ZSk7IH0KICAucmVkIC5ub2RlLXRhZyAgICB7IGJvcmRlci1jb2xvcjogdmFyKC0tcmVkLWIpOyAgICBjb2xvcjogdmFyKC0tcmVkKTsgfQogIC5wdXJwbGUgLm5vZGUtdGFnIHsgYm9yZGVyLWNvbG9yOiB2YXIoLS1wdXJwbGUtYik7IGNvbG9yOiB2YXIoLS1wdXJwbGUpOyB9CgogIC8qIGFycm93cyAqLwogIC5hcnJvdyB7CiAgICBjb2xvcjogdmFyKC0tdGV4dC1tdXRlZCk7CiAgICBmb250LXNpemU6IDEzcHg7CiAgICBmbGV4LXNocmluazogMDsKICAgIGZvbnQtZmFtaWx5OiB2YXIoLS1tb25vKTsKICAgIGxpbmUtaGVpZ2h0OiAxOwogIH0KICAuYXJyb3cuZG93biB7CiAgICBkaXNwbGF5OiBmbGV4OwogICAganVzdGlmeS1jb250ZW50OiBjZW50ZXI7CiAgICBwYWRkaW5nOiAycHggMDsKICAgIHdpZHRoOiAxMDAlOwogICAgZm9udC1zaXplOiAxMXB4OwogICAgY29sb3I6IHZhcigtLXRleHQtbXV0ZWQpOwogIH0KCiAgLyogZGl2aWRlciBiZXR3ZWVuIHN0YWdlcyAqLwogIC5zdGFnZS1kaXZpZGVyIHsKICAgIGRpc3BsYXk6IGdyaWQ7CiAgICBncmlkLXRlbXBsYXRlLWNvbHVtbnM6IDE0MHB4IDFmcjsKICB9CiAgLnN0YWdlLWRpdmlkZXItbGluZSB7CiAgICBncmlkLWNvbHVtbjogMjsKICAgIG1hcmdpbi1sZWZ0OiAyNHB4OwogICAgYm9yZGVyLXRvcDogMXB4IGRhc2hlZCByZ2JhKDI1NSwyNTUsMjU1LDAuMDYpOwogICAgcGFkZGluZzogNnB4IDA7CiAgICBkaXNwbGF5OiBmbGV4OwogICAgYWxpZ24taXRlbXM6IGNlbnRlcjsKICB9CgogIC8qIHNjb3Jpbmcgc3BsaXQgKi8KICAuc2NvcmUtc3BsaXQgewogICAgZGlzcGxheTogZmxleDsKICAgIGdhcDogNnB4OwogICAgZmxleC13cmFwOiB3cmFwOwogIH0KICAuc2NvcmUtYm94IHsKICAgIGJvcmRlci1yYWRpdXM6IDZweDsKICAgIHBhZGRpbmc6IDlweCAxM3B4OwogICAgYm9yZGVyOiAxcHggc29saWQ7CiAgICBmbGV4OiAxOwogICAgbWluLXdpZHRoOiAxNjBweDsKICB9CiAgLnNjb3JlLWJveC55ZWxsb3cgeyBiYWNrZ3JvdW5kOiB2YXIoLS15ZWxsb3ctZGltKTsgYm9yZGVyLWNvbG9yOiB2YXIoLS15ZWxsb3ctYik7IH0KICAuc2NvcmUtYm94Lm9yYW5nZSB7IGJhY2tncm91bmQ6IHZhcigtLW9yYW5nZS1kaW0pOyBib3JkZXItY29sb3I6IHZhcigtLW9yYW5nZS1iKTsgfQogIC5zY29yZS1ib3gtbGFiZWwgewogICAgZm9udC1zaXplOiA4cHg7CiAgICBsZXR0ZXItc3BhY2luZzogMC4xMmVtOwogICAgdGV4dC10cmFuc2Zvcm06IHVwcGVyY2FzZTsKICAgIG1hcmdpbi1ib3R0b206IDNweDsKICB9CiAgLnNjb3JlLWJveC55ZWxsb3cgLnNjb3JlLWJveC1sYWJlbCB7IGNvbG9yOiB2YXIoLS15ZWxsb3cpOyB9CiAgLnNjb3JlLWJveC5vcmFuZ2UgLnNjb3JlLWJveC1sYWJlbCB7IGNvbG9yOiB2YXIoLS1vcmFuZ2UpOyB9CiAgLnNjb3JlLWJveC10aXRsZSB7CiAgICBmb250LXNpemU6IDEycHg7CiAgICBmb250LXdlaWdodDogNTAwOwogICAgbWFyZ2luLWJvdHRvbTogNXB4OwogIH0KICAuc2NvcmUtYm94LnllbGxvdyAuc2NvcmUtYm94LXRpdGxlIHsgY29sb3I6IHZhcigtLXllbGxvdyk7IH0KICAuc2NvcmUtYm94Lm9yYW5nZSAuc2NvcmUtYm94LXRpdGxlIHsgY29sb3I6IHZhcigtLW9yYW5nZSk7IH0KCiAgLyogcm91dGluZyB0YWJsZSAqLwogIC5yb3V0aW5nIHsKICAgIGRpc3BsYXk6IGZsZXg7CiAgICBmbGV4LWRpcmVjdGlvbjogY29sdW1uOwogICAgZ2FwOiA0cHg7CiAgICBib3JkZXI6IDFweCBzb2xpZCB2YXIoLS1ib3JkZXIpOwogICAgYm9yZGVyLXJhZGl1czogNnB4OwogICAgb3ZlcmZsb3c6IGhpZGRlbjsKICAgIG1pbi13aWR0aDogMjYwcHg7CiAgfQogIC5yb3V0aW5nLWhlYWQgewogICAgYmFja2dyb3VuZDogdmFyKC0tc3VyZmFjZTIpOwogICAgcGFkZGluZzogNnB4IDEwcHg7CiAgICBmb250LXNpemU6IDlweDsKICAgIGxldHRlci1zcGFjaW5nOiAwLjFlbTsKICAgIHRleHQtdHJhbnNmb3JtOiB1cHBlcmNhc2U7CiAgICBjb2xvcjogdmFyKC0tdGV4dC1kaW0pOwogICAgYm9yZGVyLWJvdHRvbTogMXB4IHNvbGlkIHZhcigtLWJvcmRlcik7CiAgfQogIC5yb3V0aW5nLXJvdyB7CiAgICBkaXNwbGF5OiBmbGV4OwogICAgYWxpZ24taXRlbXM6IGNlbnRlcjsKICAgIGdhcDogOHB4OwogICAgcGFkZGluZzogNXB4IDEwcHg7CiAgICBib3JkZXItYm90dG9tOiAxcHggc29saWQgdmFyKC0tYm9yZGVyKTsKICAgIGZvbnQtc2l6ZTogMTBweDsKICB9CiAgLnJvdXRpbmctcm93Omxhc3QtY2hpbGQgeyBib3JkZXItYm90dG9tOiBub25lOyB9CiAgLnItc2NvcmUgeyBmb250LWZhbWlseTogdmFyKC0tbW9ubyk7IGZvbnQtd2VpZ2h0OiA1MDA7IGZsZXgtc2hyaW5rOiAwOyB3aWR0aDogMTIwcHg7IH0KICAuci1hcnJvdyB7IGNvbG9yOiB2YXIoLS10ZXh0LW11dGVkKTsgfQogIC5yLW91dCB7IGNvbG9yOiB2YXIoLS10ZXh0KTsgfQoKICAvKiBjbGF1ZGUgYWdlbnQgY2FyZCAqLwogIC5jbGF1ZGUtY2FyZCB7CiAgICBib3JkZXItcmFkaXVzOiA2cHg7CiAgICBwYWRkaW5nOiAxMHB4IDEzcHg7CiAgICBib3JkZXI6IDFweCBzb2xpZCB2YXIoLS1wdXJwbGUtYik7CiAgICBiYWNrZ3JvdW5kOiB2YXIoLS1wdXJwbGUtZGltKTsKICAgIG1pbi13aWR0aDogMTgwcHg7CiAgICBmbGV4OiAxOwogIH0KICAuY2xhdWRlLWxhYmVsIHsKICAgIGZvbnQtc2l6ZTogOHB4OwogICAgbGV0dGVyLXNwYWNpbmc6IDAuMTJlbTsKICAgIHRleHQtdHJhbnNmb3JtOiB1cHBlcmNhc2U7CiAgICBjb2xvcjogdmFyKC0tcHVycGxlKTsKICAgIG1hcmdpbi1ib3R0b206IDJweDsKICB9CiAgLmNsYXVkZS10aXRsZSB7CiAgICBmb250LXNpemU6IDExcHg7CiAgICBmb250LXdlaWdodDogNTAwOwogICAgY29sb3I6IHZhcigtLXB1cnBsZSk7CiAgICBtYXJnaW4tYm90dG9tOiA1cHg7CiAgfQogIC5jbGF1ZGUtaW8gewogICAgZGlzcGxheTogZmxleDsKICAgIGZsZXgtZGlyZWN0aW9uOiBjb2x1bW47CiAgICBnYXA6IDNweDsKICB9CiAgLmNsYXVkZS1pbiwgLmNsYXVkZS1vdXQgewogICAgZm9udC1zaXplOiA5cHg7CiAgICBjb2xvcjogdmFyKC0tdGV4dC1kaW0pOwogICAgbGluZS1oZWlnaHQ6IDEuNDsKICB9CiAgLmNsYXVkZS1pbjo6YmVmb3JlIHsgY29udGVudDogJ+KGsyBJTiAgJzsgY29sb3I6IHZhcigtLXRleHQtbXV0ZWQpOyB9CiAgLmNsYXVkZS1vdXQ6OmJlZm9yZSB7IGNvbnRlbnQ6ICfihrMgT1VUICc7IGNvbG9yOiB2YXIoLS1wdXJwbGUpOyBvcGFjaXR5OiAwLjc7IH0KCiAgLyogcmVwbHkgdHlwZXMgKi8KICAucmVwbHktZ3JpZCB7CiAgICBkaXNwbGF5OiBmbGV4OwogICAgZ2FwOiA1cHg7CiAgICBmbGV4LXdyYXA6IHdyYXA7CiAgfQogIC5yZXBseS10eXBlIHsKICAgIGJvcmRlci1yYWRpdXM6IDVweDsKICAgIHBhZGRpbmc6IDZweCAxMHB4OwogICAgYm9yZGVyOiAxcHggc29saWQ7CiAgICBmb250LXNpemU6IDEwcHg7CiAgICBmbGV4OiAxOwogICAgbWluLXdpZHRoOiA5MHB4OwogIH0KICAucmVwbHktdHlwZSAucnQtbGFiZWwgeyBmb250LXNpemU6IDhweDsgdGV4dC10cmFuc2Zvcm06IHVwcGVyY2FzZTsgbGV0dGVyLXNwYWNpbmc6IDAuMWVtOyBtYXJnaW4tYm90dG9tOiAycHg7IG9wYWNpdHk6IDAuNzsgfQogIC5yZXBseS10eXBlLmhvdCAgICB7IGJhY2tncm91bmQ6IHJnYmEoMjU1LDc5LDEwNiwwLjA4KTsgYm9yZGVyLWNvbG9yOiByZ2JhKDI1NSw3OSwxMDYsMC4zKTsgY29sb3I6IHZhcigtLXJlZCk7IH0KICAucmVwbHktdHlwZS53YXJtICAgeyBiYWNrZ3JvdW5kOiByZ2JhKDI0MCwyMjQsNjQsMC4wOCk7IGJvcmRlci1jb2xvcjogcmdiYSgyNDAsMjI0LDY0LDAuMyk7IGNvbG9yOiB2YXIoLS15ZWxsb3cpOyB9CiAgLnJlcGx5LXR5cGUub2JqICAgIHsgYmFja2dyb3VuZDogcmdiYSg3MSwxOTcsMjU1LDAuMDgpOyBib3JkZXItY29sb3I6IHJnYmEoNzEsMTk3LDI1NSwwLjMpOyBjb2xvcjogdmFyKC0tYmx1ZSk7IH0KICAucmVwbHktdHlwZS5kaXNxICAgeyBiYWNrZ3JvdW5kOiByZ2JhKDEwMCwxMDAsMTIwLDAuMSk7IGJvcmRlci1jb2xvcjogcmdiYSgxMDAsMTAwLDEyMCwwLjMpOyBjb2xvcjogdmFyKC0tdGV4dC1tdXRlZCk7IH0KCiAgLyogZm9yZWNhc3QgKi8KICAuZm9yZWNhc3Qtcm93IHsKICAgIGRpc3BsYXk6IGZsZXg7CiAgICBnYXA6IDZweDsKICAgIGZsZXgtd3JhcDogd3JhcDsKICB9CiAgLmZvcmVjYXN0LWNlbGwgewogICAgYmFja2dyb3VuZDogdmFyKC0tYmx1ZS1kaW0pOwogICAgYm9yZGVyOiAxcHggc29saWQgdmFyKC0tYmx1ZS1iKTsKICAgIGJvcmRlci1yYWRpdXM6IDZweDsKICAgIHBhZGRpbmc6IDhweCAxMnB4OwogICAgZmxleDogMTsKICAgIG1pbi13aWR0aDogMTIwcHg7CiAgfQogIC5mYy1sYWJlbCB7IGZvbnQtc2l6ZTogOHB4OyBsZXR0ZXItc3BhY2luZzogMC4xZW07IHRleHQtdHJhbnNmb3JtOiB1cHBlcmNhc2U7IGNvbG9yOiB2YXIoLS1ibHVlKTsgb3BhY2l0eTogMC43OyBtYXJnaW4tYm90dG9tOiAycHg7IH0KICAuZmMtdmFsICAgeyBmb250LXNpemU6IDExcHg7IGNvbG9yOiB2YXIoLS1ibHVlKTsgZm9udC13ZWlnaHQ6IDUwMDsgfQoKICAvKiBmZWVkYmFjayAqLwogIC5mZWVkYmFjay1yb3cgewogICAgZGlzcGxheTogZmxleDsKICAgIGdhcDogNnB4OwogICAgZmxleC13cmFwOiB3cmFwOwogICAgYWxpZ24taXRlbXM6IHN0cmV0Y2g7CiAgfQoKICAvKiBzdGFnZSBjb2xvciBhY2NlbnRzICovCiAgLnN0YWdlW2RhdGEtY29sb3I9ImdyZWVuIl0gIC5zdGFnZS1sYWJlbCB7IGJvcmRlci1jb2xvcjogcmdiYSg2MSwyMjAsMTMyLDAuMTUpOyB9CiAgLnN0YWdlW2RhdGEtY29sb3I9ImdyZWVuIl0gIC5zdGFnZS1sYWJlbCAuc3RhZ2UtbmFtZSB7IGNvbG9yOiB2YXIoLS1ncmVlbik7IH0KICAuc3RhZ2VbZGF0YS1jb2xvcj0iZ3JlZW4iXSAgLnN0YWdlLWxhYmVsOjphZnRlciB7IGJhY2tncm91bmQ6IHZhcigtLWdyZWVuKTsgYm9yZGVyLWNvbG9yOiB2YXIoLS1ncmVlbik7IG9wYWNpdHk6IDAuNjsgfQoKICAuc3RhZ2VbZGF0YS1jb2xvcj0ieWVsbG93Il0gLnN0YWdlLWxhYmVsIHsgYm9yZGVyLWNvbG9yOiByZ2JhKDI0MCwyMjQsNjQsMC4xNSk7IH0KICAuc3RhZ2VbZGF0YS1jb2xvcj0ieWVsbG93Il0gLnN0YWdlLWxhYmVsIC5zdGFnZS1uYW1lIHsgY29sb3I6IHZhcigtLXllbGxvdyk7IH0KICAuc3RhZ2VbZGF0YS1jb2xvcj0ieWVsbG93Il0gLnN0YWdlLWxhYmVsOjphZnRlciB7IGJhY2tncm91bmQ6IHZhcigtLXllbGxvdyk7IGJvcmRlci1jb2xvcjogdmFyKC0teWVsbG93KTsgb3BhY2l0eTogMC42OyB9CgogIC5zdGFnZVtkYXRhLWNvbG9yPSJvcmFuZ2UiXSAuc3RhZ2UtbGFiZWwgeyBib3JkZXItY29sb3I6IHJnYmEoMjU1LDExMiw2NywwLjE1KTsgfQogIC5zdGFnZVtkYXRhLWNvbG9yPSJvcmFuZ2UiXSAuc3RhZ2UtbGFiZWwgLnN0YWdlLW5hbWUgeyBjb2xvcjogdmFyKC0tb3JhbmdlKTsgfQogIC5zdGFnZVtkYXRhLWNvbG9yPSJvcmFuZ2UiXSAuc3RhZ2UtbGFiZWw6OmFmdGVyIHsgYmFja2dyb3VuZDogdmFyKC0tb3JhbmdlKTsgYm9yZGVyLWNvbG9yOiB2YXIoLS1vcmFuZ2UpOyBvcGFjaXR5OiAwLjY7IH0KCiAgLnN0YWdlW2RhdGEtY29sb3I9ImJsdWUiXSAgIC5zdGFnZS1sYWJlbCB7IGJvcmRlci1jb2xvcjogcmdiYSg3MSwxOTcsMjU1LDAuMTUpOyB9CiAgLnN0YWdlW2RhdGEtY29sb3I9ImJsdWUiXSAgIC5zdGFnZS1sYWJlbCAuc3RhZ2UtbmFtZSB7IGNvbG9yOiB2YXIoLS1ibHVlKTsgfQogIC5zdGFnZVtkYXRhLWNvbG9yPSJibHVlIl0gICAuc3RhZ2UtbGFiZWw6OmFmdGVyIHsgYmFja2dyb3VuZDogdmFyKC0tYmx1ZSk7IGJvcmRlci1jb2xvcjogdmFyKC0tYmx1ZSk7IG9wYWNpdHk6IDAuNjsgfQoKICAuc3RhZ2VbZGF0YS1jb2xvcj0icmVkIl0gICAgLnN0YWdlLWxhYmVsIHsgYm9yZGVyLWNvbG9yOiByZ2JhKDI1NSw3OSwxMDYsMC4xNSk7IH0KICAuc3RhZ2VbZGF0YS1jb2xvcj0icmVkIl0gICAgLnN0YWdlLWxhYmVsIC5zdGFnZS1uYW1lIHsgY29sb3I6IHZhcigtLXJlZCk7IH0KICAuc3RhZ2VbZGF0YS1jb2xvcj0icmVkIl0gICAgLnN0YWdlLWxhYmVsOjphZnRlciB7IGJhY2tncm91bmQ6IHZhcigtLXJlZCk7IGJvcmRlci1jb2xvcjogdmFyKC0tcmVkKTsgb3BhY2l0eTogMC42OyB9CgogIC8qIHZlcnRpY2FsIGRhc2hlZCBjb25uZWN0b3IgYmV0d2VlbiBzdGFnZXMgKi8KICAuY29ubmVjdG9yIHsKICAgIGRpc3BsYXk6IGdyaWQ7CiAgICBncmlkLXRlbXBsYXRlLWNvbHVtbnM6IDE0MHB4IDFmcjsKICB9CiAgLmNvbm5lY3Rvci1sZWZ0IHsgYm9yZGVyLXJpZ2h0OiAxcHggc29saWQgdmFyKC0tYm9yZGVyKTsgfQogIC5jb25uZWN0b3ItcmlnaHQgewogICAgbWFyZ2luLWxlZnQ6IDI0cHg7CiAgICBkaXNwbGF5OiBmbGV4OwogICAgYWxpZ24taXRlbXM6IGNlbnRlcjsKICAgIHBhZGRpbmc6IDVweCAwOwogICAgZ2FwOiA0cHg7CiAgICBmb250LXNpemU6IDlweDsKICAgIGNvbG9yOiB2YXIoLS10ZXh0LW11dGVkKTsKICAgIGxldHRlci1zcGFjaW5nOiAwLjA2ZW07CiAgfQogIC5jb25uZWN0b3ItbGluZSB7CiAgICBmbGV4OiAxOwogICAgaGVpZ2h0OiAxcHg7CiAgICBiYWNrZ3JvdW5kOiBsaW5lYXItZ3JhZGllbnQoOTBkZWcsIHZhcigtLWJvcmRlci1saWdodCksIHRyYW5zcGFyZW50KTsKICB9CgogIC8qIHNtYWxsIG5vdGUgKi8KICAubm90ZSB7CiAgICBmb250LXNpemU6IDEwcHg7CiAgICBjb2xvcjogdmFyKC0tdGV4dC1kaW0pOwogICAgZm9udC1zdHlsZTogaXRhbGljOwogICAgcGFkZGluZzogNHB4IDA7CiAgfQoKICAud2lkZS1ub2RlIHsKICAgIGZsZXg6IDI7CiAgICBtaW4td2lkdGg6IDIyMHB4OwogIH0KCiAgLyogcGlsbCBsYWJlbCBhYm92ZSBhIGdyb3VwICovCiAgLmdyb3VwLWxhYmVsIHsKICAgIGZvbnQtc2l6ZTogOXB4OwogICAgdGV4dC10cmFuc2Zvcm06IHVwcGVyY2FzZTsKICAgIGxldHRlci1zcGFjaW5nOiAwLjFlbTsKICAgIGNvbG9yOiB2YXIoLS10ZXh0LW11dGVkKTsKICAgIG1hcmdpbi1ib3R0b206IDRweDsKICB9CgogIC8qIG5vdGlmaWNhdGlvbiBiYWRnZSAqLwogIC5ub3RpZiB7CiAgICBkaXNwbGF5OiBpbmxpbmUtYmxvY2s7CiAgICBiYWNrZ3JvdW5kOiB2YXIoLS1yZWQpOwogICAgY29sb3I6ICNmZmY7CiAgICBmb250LXNpemU6IDhweDsKICAgIGZvbnQtd2VpZ2h0OiA3MDA7CiAgICBwYWRkaW5nOiAxcHggNXB4OwogICAgYm9yZGVyLXJhZGl1czogMTBweDsKICAgIGxldHRlci1zcGFjaW5nOiAwLjA1ZW07CiAgICB0ZXh0LXRyYW5zZm9ybTogdXBwZXJjYXNlOwogICAgdmVydGljYWwtYWxpZ246IG1pZGRsZTsKICAgIG1hcmdpbi1sZWZ0OiA0cHg7CiAgfQoKICAvKiBmb290ZXIgKi8KICAuZm9vdGVyIHsKICAgIG1heC13aWR0aDogMTMwMHB4OwogICAgbWFyZ2luOiA0MHB4IGF1dG8gMDsKICAgIHBhZGRpbmctdG9wOiAxNnB4OwogICAgYm9yZGVyLXRvcDogMXB4IHNvbGlkIHZhcigtLWJvcmRlcik7CiAgICBkaXNwbGF5OiBmbGV4OwogICAganVzdGlmeS1jb250ZW50OiBzcGFjZS1iZXR3ZWVuOwogICAgYWxpZ24taXRlbXM6IGNlbnRlcjsKICAgIGZvbnQtc2l6ZTogMTBweDsKICAgIGNvbG9yOiB2YXIoLS10ZXh0LW11dGVkKTsKICB9Cjwvc3R5bGU+CjwvaGVhZD4KPGJvZHk+Cgo8ZGl2IGNsYXNzPSJoZWFkZXIiPgogIDxkaXYgY2xhc3M9ImhlYWRlci1sZWZ0Ij4KICAgIDxoMT5XZVB1c2ggR1RNIEVuZ2luZSBBcmNoaXRlY3R1cmU8L2gxPgogICAgPHA+QXBvbGxvIMK3IENsYXkgwrcgQ2xhdWRlIMK3IEluc3RhbnRseSDCtyBBdHRpbyDCtyBDb250aW51b3VzIExlYXJuaW5nIExvb3A8L3A+CiAgPC9kaXY+CiAgPGRpdiBjbGFzcz0ibGVnZW5kIj4KICAgIDxkaXYgY2xhc3M9ImxlZyI+PGRpdiBjbGFzcz0ibGVnLWRvdCIgc3R5bGU9ImJhY2tncm91bmQ6dmFyKC0tZ3JlZW4pIj48L2Rpdj4gRGF0YSAvIEVucmljaG1lbnQ8L2Rpdj4KICAgIDxkaXYgY2xhc3M9ImxlZyI+PGRpdiBjbGFzcz0ibGVnLWRvdCIgc3R5bGU9ImJhY2tncm91bmQ6dmFyKC0teWVsbG93KSI+PC9kaXY+IFNjb3JpbmcgLyBSb3V0aW5nPC9kaXY+CiAgICA8ZGl2IGNsYXNzPSJsZWciPjxkaXYgY2xhc3M9ImxlZy1kb3QiIHN0eWxlPSJiYWNrZ3JvdW5kOnZhcigtLW9yYW5nZSkiPjwvZGl2PiBPdXRyZWFjaCBFeGVjdXRpb248L2Rpdj4KICAgIDxkaXYgY2xhc3M9ImxlZyI+PGRpdiBjbGFzcz0ibGVnLWRvdCIgc3R5bGU9ImJhY2tncm91bmQ6dmFyKC0tYmx1ZSkiPjwvZGl2PiBDUk0gLyBQaXBlbGluZTwvZGl2PgogICAgPGRpdiBjbGFzcz0ibGVnIj48ZGl2IGNsYXNzPSJsZWctZG90IiBzdHlsZT0iYmFja2dyb3VuZDp2YXIoLS1wdXJwbGUpIj48L2Rpdj4gQ2xhdWRlIEFJIEFnZW50PC9kaXY+CiAgICA8ZGl2IGNsYXNzPSJsZWciPjxkaXYgY2xhc3M9ImxlZy1kb3QiIHN0eWxlPSJiYWNrZ3JvdW5kOnZhcigtLXJlZCkiPjwvZGl2PiBPcHRpbWl6YXRpb24gLyBJdGVyYXRpb248L2Rpdj4KICA8L2Rpdj4KPC9kaXY+Cgo8ZGl2IGNsYXNzPSJjYW52YXMiPgoKICA8IS0tIOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkAogICAgICAgU1RFUCAxIOKAlCBESVNDT1ZFUlkgJiBJTlRFTlQgU0lHTkFMIERFVEVDVElPTgogIOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkCAtLT4KICA8ZGl2IGNsYXNzPSJzdGFnZSIgZGF0YS1jb2xvcj0iZ3JlZW4iPgogICAgPGRpdiBjbGFzcz0ic3RhZ2UtbGFiZWwiPgogICAgICA8ZGl2IGNsYXNzPSJzdGFnZS1udW0iPlN0ZXAgMDE8L2Rpdj4KICAgICAgPGRpdiBjbGFzcz0ic3RhZ2UtbmFtZSI+RGlzY292ZXJ5ICZhbXA7PGJyPkludGVudCBTaWduYWxzPC9kaXY+CiAgICA8L2Rpdj4KICAgIDxkaXYgY2xhc3M9InN0YWdlLWJvZHkiPgoKICAgICAgPGRpdiBjbGFzcz0iZ3JvdXAtbGFiZWwiPlNpZ25hbCBTb3VyY2VzIOKGkiBDbGF5IEVucmljaG1lbnQ8L2Rpdj4KCiAgICAgIDwhLS0gUm93IEE6IHNvdXJjZSBub2RlcyAtLT4KICAgICAgPGRpdiBjbGFzcz0icm93Ij4KICAgICAgICA8ZGl2IGNsYXNzPSJub2RlIGdyZWVuIj4KICAgICAgICAgIDxkaXYgY2xhc3M9Im5vZGUtdG9vbCI+QXBvbGxvPC9kaXY+CiAgICAgICAgICA8ZGl2IGNsYXNzPSJub2RlLXRpdGxlIj5UYXJnZXQgQWNjb3VudCBEQjwvZGl2PgogICAgICAgICAgPGRpdiBjbGFzcz0ibm9kZS1zdWIiPklDUC1maWx0ZXJlZCBjb21wYW55IGxpc3QgwrcgREFDSCArIFVLIMK3IDUwMOKAkzgwMCBhY2NvdW50cyBtb25pdG9yZWQ8L2Rpdj4KICAgICAgICAgIDxkaXYgY2xhc3M9Im5vZGUtdGFncyI+CiAgICAgICAgICAgIDxzcGFuIGNsYXNzPSJub2RlLXRhZyI+RnVuZGluZyByb3VuZHM8L3NwYW4+CiAgICAgICAgICAgIDxzcGFuIGNsYXNzPSJub2RlLXRhZyI+TmV3IGhpcmVzPC9zcGFuPgogICAgICAgICAgICA8c3BhbiBjbGFzcz0ibm9kZS10YWciPlByb2R1Y3QgbGF1bmNoZXM8L3NwYW4+CiAgICAgICAgICA8L2Rpdj4KICAgICAgICA8L2Rpdj4KICAgICAgICA8ZGl2IGNsYXNzPSJhcnJvdyI+4oaSPC9kaXY+CiAgICAgICAgPGRpdiBjbGFzcz0ibm9kZSBncmVlbiI+CiAgICAgICAgICA8ZGl2IGNsYXNzPSJub2RlLXRvb2wiPkxpbmtlZEluIFNhbGVzIE5hdmlnYXRvcjwvZGl2PgogICAgICAgICAgPGRpdiBjbGFzcz0ibm9kZS10aXRsZSI+UGVyc29uYSBNYXBwaW5nPC9kaXY+CiAgICAgICAgICA8ZGl2IGNsYXNzPSJub2RlLXN1YiI+U3ViamVjdCBMZWFkICsgRGVjaXNpb24gVGFrZXIgaWRlbnRpZmllZCBwZXIgYWNjb3VudCBiZWZvcmUgZmlyc3QgY29udGFjdDwvZGl2PgogICAgICAgICAgPGRpdiBjbGFzcz0ibm9kZS10YWdzIj4KICAgICAgICAgICAgPHNwYW4gY2xhc3M9Im5vZGUtdGFnIj5DTU8gLyBWUCBNa3RnPC9zcGFuPgogICAgICAgICAgICA8c3BhbiBjbGFzcz0ibm9kZS10YWciPkhlYWQgb2YgU29jaWFsPC9zcGFuPgogICAgICAgICAgICA8c3BhbiBjbGFzcz0ibm9kZS10YWciPkluZmx1ZW5jZXIgTGVhZDwvc3Bhbj4KICAgICAgICAgIDwvZGl2PgogICAgICAgIDwvZGl2PgogICAgICAgIDxkaXYgY2xhc3M9ImFycm93Ij7ihpI8L2Rpdj4KICAgICAgICA8ZGl2IGNsYXNzPSJub2RlIGdyZWVuIHdpZGUtbm9kZSI+CiAgICAgICAgICA8ZGl2IGNsYXNzPSJub2RlLXRvb2wiPkludGVudCBTaWduYWwgRGV0ZWN0aW9uPC9kaXY+CiAgICAgICAgICA8ZGl2IGNsYXNzPSJub2RlLXRpdGxlIj5CdXlpbmcgU2lnbmFsIE1vbml0b3Jpbmc8L2Rpdj4KICAgICAgICAgIDxkaXYgY2xhc3M9Im5vZGUtc3ViIj5BdXRvbWF0ZWQgbW9uaXRvcmluZyBhY3Jvc3Mgam9iIHBvc3RzLCBhZCBsaWJyYXJpZXMsIGFuZCBzb2NpYWwgYWN0aXZpdHk8L2Rpdj4KICAgICAgICAgIDxkaXYgY2xhc3M9Im5vZGUtdGFncyI+CiAgICAgICAgICAgIDxzcGFuIGNsYXNzPSJub2RlLXRhZyI+8J+nkeKAjfCfkrwgSW5mbHVlbmNlciBNa3RnIGhpcmU8L3NwYW4+CiAgICAgICAgICAgIDxzcGFuIGNsYXNzPSJub2RlLXRhZyI+8J+nkeKAjfCfkrwgVUdDIE1hbmFnZXIgaGlyZTwvc3Bhbj4KICAgICAgICAgICAgPHNwYW4gY2xhc3M9Im5vZGUtdGFnIj7wn6eR4oCN8J+SvCBDcmVhdG9yIFBhcnRuZXJzaGlwczwvc3Bhbj4KICAgICAgICAgICAgPHNwYW4gY2xhc3M9Im5vZGUtdGFnIj7wn5OxIFRpa1RvayBBZCBMaWJyYXJ5PC9zcGFuPgogICAgICAgICAgICA8c3BhbiBjbGFzcz0ibm9kZS10YWciPvCfk7EgTWV0YSBBZCBMaWJyYXJ5PC9zcGFuPgogICAgICAgICAgICA8c3BhbiBjbGFzcz0ibm9kZS10YWciPvCfmoAgUHJvZHVjdCBsYXVuY2g8L3NwYW4+CiAgICAgICAgICAgIDxzcGFuIGNsYXNzPSJub2RlLXRhZyI+8J+TiCBIZWF2eSBzb2NpYWwgc3BlbmQ8L3NwYW4+CiAgICAgICAgICA8L2Rpdj4KICAgICAgICA8L2Rpdj4KICAgICAgICA8ZGl2IGNsYXNzPSJhcnJvdyI+4oaSPC9kaXY+CiAgICAgICAgPGRpdiBjbGFzcz0ibm9kZSBncmVlbiB3aWRlLW5vZGUiPgogICAgICAgICAgPGRpdiBjbGFzcz0ibm9kZS10b29sIj5DbGF5PC9kaXY+CiAgICAgICAgICA8ZGl2IGNsYXNzPSJub2RlLXRpdGxlIj5FbnJpY2htZW50ICsgU2lnbmFsIEFnZ3JlZ2F0aW9uPC9kaXY+CiAgICAgICAgICA8ZGl2IGNsYXNzPSJub2RlLXN1YiI+U3RydWN0dXJlZCBkYXRhIG9ubHk6IGZpcm1vZ3JhcGhpY3MsIHRlY2ggc3RhY2ssIGFkIHNwZW5kIGVzdGltYXRlcywgTGlua2VkSW4gYWN0aXZpdHksIGpvYiBwb3N0IHRleHQuIEFnZ3JlZ2F0ZXMgYWxsIHNpZ25hbHMgaW50byBzdHJ1Y3R1cmVkIGlucHV0cyBmb3Igc2NvcmluZyDigJQgbm8gcXVhbGl0YXRpdmUgaW50ZXJwcmV0YXRpb24gYXQgdGhpcyBzdGFnZS48L2Rpdj4KICAgICAgICAgIDxkaXYgY2xhc3M9Im5vZGUtdGFncyI+CiAgICAgICAgICAgIDxzcGFuIGNsYXNzPSJub2RlLXRhZyI+RmlybW9ncmFwaGljczwvc3Bhbj4KICAgICAgICAgICAgPHNwYW4gY2xhc3M9Im5vZGUtdGFnIj5UZWNoIHN0YWNrPC9zcGFuPgogICAgICAgICAgICA8c3BhbiBjbGFzcz0ibm9kZS10YWciPk1rdGcgbWF0dXJpdHk8L3NwYW4+CiAgICAgICAgICAgIDxzcGFuIGNsYXNzPSJub2RlLXRhZyI+QWQgc3BlbmQgZXN0Ljwvc3Bhbj4KICAgICAgICAgIDwvZGl2PgogICAgICAgIDwvZGl2PgogICAgICA8L2Rpdj4KCiAgICAgIDwhLS0gUm93IEI6IENsYXVkZSBMZWFkIEludGVsbGlnZW5jZSBBZ2VudCAtLT4KICAgICAgPGRpdiBjbGFzcz0icm93IiBzdHlsZT0ibWFyZ2luLXRvcDo0cHg7Ij4KICAgICAgICA8ZGl2IHN0eWxlPSJtYXJnaW4tbGVmdDogMDsgd2lkdGg6IDEwMCU7Ij4KICAgICAgICAgIDxkaXYgY2xhc3M9Imdyb3VwLWxhYmVsIj5DbGF1ZGUgQUkgTGF5ZXIgQSDigJQgTGVhZCBJbnRlbGxpZ2VuY2UgSW50ZXJwcmV0YXRpb24gKHF1YWxpdGF0aXZlIGxheWVyLCBydW5zIGFmdGVyIENsYXkgZW5yaWNobWVudCk8L2Rpdj4KICAgICAgICAgIDxkaXYgY2xhc3M9InJvdyI+CiAgICAgICAgICAgIDxkaXYgY2xhc3M9ImNsYXVkZS1jYXJkIj4KICAgICAgICAgICAgICA8ZGl2IGNsYXNzPSJjbGF1ZGUtbGFiZWwiPkNsYXVkZSDCtyBMZWFkIEludGVsbGlnZW5jZSBBZ2VudDwvZGl2PgogICAgICAgICAgICAgIDxkaXYgY2xhc3M9ImNsYXVkZS10aXRsZSI+Q3JlYXRvciBNYXJrZXRpbmcgUmVhZGluZXNzIEludGVycHJldGF0aW9uPC9kaXY+CiAgICAgICAgICAgICAgPGRpdiBjbGFzcz0iY2xhdWRlLWlvIj4KICAgICAgICAgICAgICAgIDxkaXYgY2xhc3M9ImNsYXVkZS1pbiI+Q2xheS1hZ2dyZWdhdGVkIHNpZ25hbHMgwrcgY29tcGFueSB3ZWJzaXRlIMK3IExpbmtlZEluIHBhZ2UgwrcgcmVjZW50IGNhbXBhaWduIGNvbnRleHQ8L2Rpdj4KICAgICAgICAgICAgICAgIDxkaXYgY2xhc3M9ImNsYXVkZS1vdXQiPlJlYWRpbmVzcyBpbnRlcnByZXRhdGlvbiDCtyByZWNvbW1lbmRlZCBvdXRyZWFjaCBhbmdsZSDCtyBjYW1wYWlnbiB1c2UgY2FzZSBzdWdnZXN0aW9uPC9kaXY+CiAgICAgICAgICAgICAgPC9kaXY+CiAgICAgICAgICAgIDwvZGl2PgogICAgICAgICAgICA8ZGl2IGNsYXNzPSJhcnJvdyI+4oaSPC9kaXY+CiAgICAgICAgICAgIDxkaXYgY2xhc3M9Im5vZGUgZ3JlZW4iIHN0eWxlPSJmbGV4OjE7Ij4KICAgICAgICAgICAgICA8ZGl2IGNsYXNzPSJub2RlLXRvb2wiPk91dHB1dCDihpIgQXR0aW88L2Rpdj4KICAgICAgICAgICAgICA8ZGl2IGNsYXNzPSJub2RlLXRpdGxlIj5FbnJpY2hlZCBBY2NvdW50IFJlY29yZDwvZGl2PgogICAgICAgICAgICAgIDxkaXYgY2xhc3M9Im5vZGUtc3ViIj5BY2NvdW50IGNyZWF0ZWQgaW4gQXR0aW8gd2l0aCBJQ1AgZGF0YSwgaW50ZW50IHNpZ25hbHMsIENsYXVkZSByZWFkaW5lc3Mgc2NvcmUsIGFuZCBwZXJzb25hIG1hcCBhbGwgcHJlLWF0dGFjaGVkPC9kaXY+CiAgICAgICAgICAgIDwvZGl2PgogICAgICAgICAgPC9kaXY+CiAgICAgICAgPC9kaXY+CiAgICAgIDwvZGl2PgoKICAgIDwvZGl2PgogIDwvZGl2PgoKICA8ZGl2IGNsYXNzPSJjb25uZWN0b3IiPgogICAgPGRpdiBjbGFzcz0iY29ubmVjdG9yLWxlZnQiPjwvZGl2PgogICAgPGRpdiBjbGFzcz0iY29ubmVjdG9yLXJpZ2h0Ij48ZGl2IGNsYXNzPSJjb25uZWN0b3ItbGluZSI+PC9kaXY+c2NvcmVkIGFjY291bnRzIGZsb3cgdG8gcXVhbGlmaWNhdGlvbjwvZGl2PgogIDwvZGl2PgoKICA8IS0tIOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkAogICAgICAgU1RFUCAyIOKAlCBEVUFMLVNDT1JFIFFVQUxJRklDQVRJT04gJiBST1VUSU5HCiAg4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQIC0tPgogIDxkaXYgY2xhc3M9InN0YWdlIiBkYXRhLWNvbG9yPSJ5ZWxsb3ciPgogICAgPGRpdiBjbGFzcz0ic3RhZ2UtbGFiZWwiPgogICAgICA8ZGl2IGNsYXNzPSJzdGFnZS1udW0iPlN0ZXAgMDI8L2Rpdj4KICAgICAgPGRpdiBjbGFzcz0ic3RhZ2UtbmFtZSI+UXVhbGlmaWNhdGlvbjxicj4mYW1wOyBSb3V0aW5nPC9kaXY+CiAgICA8L2Rpdj4KICAgIDxkaXYgY2xhc3M9InN0YWdlLWJvZHkiPgoKICAgICAgPGRpdiBjbGFzcz0iZ3JvdXAtbGFiZWwiPkR1YWwtU2NvcmUgU3lzdGVtIOKAlCBGaXQgU2NvcmUgKyBJbnRlbnQgU2NvcmU8L2Rpdj4KICAgICAgPGRpdiBjbGFzcz0ic2NvcmUtc3BsaXQiPgogICAgICAgIDxkaXYgY2xhc3M9InNjb3JlLWJveCB5ZWxsb3ciPgogICAgICAgICAgPGRpdiBjbGFzcz0ic2NvcmUtYm94LWxhYmVsIj5GaXQgU2NvcmUgwrcgMOKAkzEwMDwvZGl2PgogICAgICAgICAgPGRpdiBjbGFzcz0ic2NvcmUtYm94LXRpdGxlIj5TdHJ1Y3R1cmFsIEZpdDwvZGl2PgogICAgICAgICAgPGRpdiBjbGFzcz0ibm9kZS10YWdzIiBzdHlsZT0ibWFyZ2luLXRvcDowOyI+CiAgICAgICAgICAgIDxzcGFuIGNsYXNzPSJub2RlLXRhZyB5ZWxsb3ciPkluZHVzdHJ5IGZpdDwvc3Bhbj4KICAgICAgICAgICAgPHNwYW4gY2xhc3M9Im5vZGUtdGFnIHllbGxvdyI+Q29tcGFueSBzaXplPC9zcGFuPgogICAgICAgICAgICA8c3BhbiBjbGFzcz0ibm9kZS10YWcgeWVsbG93Ij5HZW9ncmFwaHk8L3NwYW4+CiAgICAgICAgICAgIDxzcGFuIGNsYXNzPSJub2RlLXRhZyB5ZWxsb3ciPk1rdGcgbWF0dXJpdHkgbGV2ZWw8L3NwYW4+CiAgICAgICAgICA8L2Rpdj4KICAgICAgICA8L2Rpdj4KICAgICAgICA8ZGl2IGNsYXNzPSJhcnJvdyIgc3R5bGU9ImFsaWduLXNlbGY6Y2VudGVyOyI+KzwvZGl2PgogICAgICAgIDxkaXYgY2xhc3M9InNjb3JlLWJveCBvcmFuZ2UiPgogICAgICAgICAgPGRpdiBjbGFzcz0ic2NvcmUtYm94LWxhYmVsIj5JbnRlbnQgU2NvcmUgwrcgMOKAkzEwMDwvZGl2PgogICAgICAgICAgPGRpdiBjbGFzcz0ic2NvcmUtYm94LXRpdGxlIj5CdXlpbmcgU2lnbmFsIFN0cmVuZ3RoPC9kaXY+CiAgICAgICAgICA8ZGl2IGNsYXNzPSJub2RlLXRhZ3MiIHN0eWxlPSJtYXJnaW4tdG9wOjA7Ij4KICAgICAgICAgICAgPHNwYW4gY2xhc3M9Im5vZGUtdGFnIG9yYW5nZSI+VHJpZ2dlciBldmVudHM8L3NwYW4+CiAgICAgICAgICAgIDxzcGFuIGNsYXNzPSJub2RlLXRhZyBvcmFuZ2UiPkhpcmluZyBzaWduYWxzPC9zcGFuPgogICAgICAgICAgICA8c3BhbiBjbGFzcz0ibm9kZS10YWcgb3JhbmdlIj5BZCBsaWJyYXJ5IGFjdGl2aXR5PC9zcGFuPgogICAgICAgICAgICA8c3BhbiBjbGFzcz0ibm9kZS10YWcgb3JhbmdlIj5Qcm9kdWN0IGxhdW5jaGVzPC9zcGFuPgogICAgICAgICAgPC9kaXY+CiAgICAgICAgPC9kaXY+CiAgICAgICAgPGRpdiBjbGFzcz0iYXJyb3ciIHN0eWxlPSJhbGlnbi1zZWxmOmNlbnRlcjsiPuKGkjwvZGl2PgogICAgICAgIDxkaXYgY2xhc3M9InJvdXRpbmciPgogICAgICAgICAgPGRpdiBjbGFzcz0icm91dGluZy1oZWFkIj5Sb3V0aW5nIExvZ2ljIMK3IFdlaWdodGVkIFRvdGFsIFNjb3JlPC9kaXY+CiAgICAgICAgICA8ZGl2IGNsYXNzPSJyb3V0aW5nLXJvdyI+CiAgICAgICAgICAgIDxkaXYgY2xhc3M9InItc2NvcmUiIHN0eWxlPSJjb2xvcjp2YXIoLS1ncmVlbik7Ij5GaXQgODAgKyBJbnRlbnQgNzA8L2Rpdj4KICAgICAgICAgICAgPGRpdiBjbGFzcz0ici1hcnJvdyI+4oaSPC9kaXY+CiAgICAgICAgICAgIDxkaXYgY2xhc3M9InItb3V0IiBzdHlsZT0iY29sb3I6dmFyKC0tZ3JlZW4pOyI+VGllciAxIMK3IEdUTSBsZWFkICsgZmFzdCBkZW1vPC9kaXY+CiAgICAgICAgICA8L2Rpdj4KICAgICAgICAgIDxkaXYgY2xhc3M9InJvdXRpbmctcm93Ij4KICAgICAgICAgICAgPGRpdiBjbGFzcz0ici1zY29yZSIgc3R5bGU9ImNvbG9yOnZhcigtLW9yYW5nZSk7Ij5GaXQgNDAgKyBJbnRlbnQgOTA8L2Rpdj4KICAgICAgICAgICAgPGRpdiBjbGFzcz0ici1hcnJvdyI+4oaSPC9kaXY+CiAgICAgICAgICAgIDxkaXYgY2xhc3M9InItb3V0IiBzdHlsZT0iY29sb3I6dmFyKC0tb3JhbmdlKTsiPkZhc3Qgb3V0cmVhY2ggwrcgc2lnbmFsLWxlZDwvZGl2PgogICAgICAgICAgPC9kaXY+CiAgICAgICAgICA8ZGl2IGNsYXNzPSJyb3V0aW5nLXJvdyI+CiAgICAgICAgICAgIDxkaXYgY2xhc3M9InItc2NvcmUiIHN0eWxlPSJjb2xvcjp2YXIoLS15ZWxsb3cpOyI+Rml0IDgwICsgSW50ZW50IDIwPC9kaXY+CiAgICAgICAgICAgIDxkaXYgY2xhc3M9InItYXJyb3ciPuKGkjwvZGl2PgogICAgICAgICAgICA8ZGl2IGNsYXNzPSJyLW91dCIgc3R5bGU9ImNvbG9yOnZhcigtLXllbGxvdyk7Ij5OdXJ0dXJlIMK3IG1vbml0b3IgwrcgcmUtc2NvcmU8L2Rpdj4KICAgICAgICAgIDwvZGl2PgogICAgICAgICAgPGRpdiBjbGFzcz0icm91dGluZy1yb3ciPgogICAgICAgICAgICA8ZGl2IGNsYXNzPSJyLXNjb3JlIiBzdHlsZT0iY29sb3I6dmFyKC0tdGV4dC1tdXRlZCk7Ij5IYXJkIGRpc3F1YWxpZmllcjwvZGl2PgogICAgICAgICAgICA8ZGl2IGNsYXNzPSJyLWFycm93Ij7ihpI8L2Rpdj4KICAgICAgICAgICAgPGRpdiBjbGFzcz0ici1vdXQiIHN0eWxlPSJjb2xvcjp2YXIoLS10ZXh0LW11dGVkKTsiPlRhZ2dlZCArIHJlbW92ZWQgwrcgcmVhY3RpdmF0aW9uIGRhdGUgc2V0PC9kaXY+CiAgICAgICAgICA8L2Rpdj4KICAgICAgICA8L2Rpdj4KICAgICAgPC9kaXY+CgogICAgPC9kaXY+CiAgPC9kaXY+CgogIDxkaXYgY2xhc3M9ImNvbm5lY3RvciI+CiAgICA8ZGl2IGNsYXNzPSJjb25uZWN0b3ItbGVmdCI+PC9kaXY+CiAgICA8ZGl2IGNsYXNzPSJjb25uZWN0b3ItcmlnaHQiPjxkaXYgY2xhc3M9ImNvbm5lY3Rvci1saW5lIj48L2Rpdj5xdWFsaWZpZWQgYWNjb3VudHMgcm91dGVkIHRvIG91dHJlYWNoIGVuZ2luZTwvZGl2PgogIDwvZGl2PgoKICA8IS0tIOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkAogICAgICAgU1RFUCAzIOKAlCBPVVRSRUFDSCBFWEVDVVRJT04KICDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZAgLS0+CiAgPGRpdiBjbGFzcz0ic3RhZ2UiIGRhdGEtY29sb3I9Im9yYW5nZSI+CiAgICA8ZGl2IGNsYXNzPSJzdGFnZS1sYWJlbCI+CiAgICAgIDxkaXYgY2xhc3M9InN0YWdlLW51bSI+U3RlcCAwMzwvZGl2PgogICAgICA8ZGl2IGNsYXNzPSJzdGFnZS1uYW1lIj5PdXRyZWFjaDxicj5FeGVjdXRpb248L2Rpdj4KICAgIDwvZGl2PgogICAgPGRpdiBjbGFzcz0ic3RhZ2UtYm9keSI+CgogICAgICA8IS0tIFJvdyBBOiBzZXF1ZW5jZSBzZWxlY3Rpb24gKyBwZXJzb25hbGl6YXRpb24gLS0+CiAgICAgIDxkaXYgY2xhc3M9Imdyb3VwLWxhYmVsIj5TZXF1ZW5jZSBTZWxlY3Rpb24g4oaSIFBlcnNvbmFsaXphdGlvbiDihpIgRXhlY3V0aW9uPC9kaXY+CiAgICAgIDxkaXYgc3R5bGU9ImRpc3BsYXk6aW5saW5lLWZsZXg7YWxpZ24taXRlbXM6Y2VudGVyO2dhcDo2cHg7YmFja2dyb3VuZDpyZ2JhKDI1NSwxMTIsNjcsMC4wNik7Ym9yZGVyOjFweCBkYXNoZWQgcmdiYSgyNTUsMTEyLDY3LDAuMjUpO2JvcmRlci1yYWRpdXM6NXB4O3BhZGRpbmc6NXB4IDEwcHg7bWFyZ2luLWJvdHRvbTo4cHg7Zm9udC1zaXplOjEwcHg7Y29sb3I6dmFyKC0tb3JhbmdlKTsiPgogICAgICAgIDxzcGFuIHN0eWxlPSJvcGFjaXR5OjAuNjsiPuKOhzwvc3Bhbj4gVGllciAxIGFjY291bnRzIG1heSBicmFuY2ggaW50byBtYW51YWwgZm91bmRlciAvIEdUTS1sZWQgb3V0cmVhY2ggYWZ0ZXIgc2lnbmFsIHJldmlldyDigJQgbm90IGFsbCBoaWdoLXZhbHVlIGFjY291bnRzIGVudGVyIGF1dG9tYXRpb24KICAgICAgPC9kaXY+CiAgICAgIDxkaXYgY2xhc3M9InJvdyI+CiAgICAgICAgPGRpdiBjbGFzcz0ibm9kZSBvcmFuZ2UiPgogICAgICAgICAgPGRpdiBjbGFzcz0ibm9kZS10b29sIj5DbGF5PC9kaXY+CiAgICAgICAgICA8ZGl2IGNsYXNzPSJub2RlLXRpdGxlIj5TZXF1ZW5jZSBWYXJpYW50IFNlbGVjdGlvbjwvZGl2PgogICAgICAgICAgPGRpdiBjbGFzcz0ibm9kZS1zdWIiPlNlbGVjdHMgc2VxdWVuY2UgYmFzZWQgb24gdmVydGljYWwgw5cgdHJpZ2dlciB0eXBlIMOXIG1hdHVyaXR5IGxldmVsPC9kaXY+CiAgICAgICAgICA8ZGl2IGNsYXNzPSJub2RlLXRhZ3MiPgogICAgICAgICAgICA8c3BhbiBjbGFzcz0ibm9kZS10YWciPjYtdG91Y2ggb3ZlciAxNCBkYXlzPC9zcGFuPgogICAgICAgICAgICA8c3BhbiBjbGFzcz0ibm9kZS10YWciPkVtYWlsICsgTGlua2VkSW48L3NwYW4+CiAgICAgICAgICA8L2Rpdj4KICAgICAgICA8L2Rpdj4KICAgICAgICA8ZGl2IGNsYXNzPSJhcnJvdyI+4oaSPC9kaXY+CiAgICAgICAgPGRpdiBjbGFzcz0iY2xhdWRlLWNhcmQiPgogICAgICAgICAgPGRpdiBjbGFzcz0iY2xhdWRlLWxhYmVsIj5DbGF1ZGUgwrcgT3V0cmVhY2ggUGVyc29uYWxpemF0aW9uIEFnZW50PC9kaXY+CiAgICAgICAgICA8ZGl2IGNsYXNzPSJjbGF1ZGUtdGl0bGUiPkR5bmFtaWMgUGVyc29uYWxpemF0aW9uIEJsb2NrczwvZGl2PgogICAgICAgICAgPGRpdiBjbGFzcz0iY2xhdWRlLWlvIj4KICAgICAgICAgICAgPGRpdiBjbGFzcz0iY2xhdWRlLWluIj5Db21wYW55IGNvbnRleHQgwrcgdHJpZ2dlciB0eXBlIMK3IG1hdHVyaXR5IGxldmVsIMK3IGNhc2Ugc3R1ZHkgdmVydGljYWw8L2Rpdj4KICAgICAgICAgICAgPGRpdiBjbGFzcz0iY2xhdWRlLW91dCI+IlNhdyB5b3VyIHByb2R1Y3QgbGF1bmNo4oCmIiDCtyAiTm90aWNlZCB5b3UncmUgaGlyaW5nIGluZmx1ZW5jZXIgbWFuYWdlcnPigKYiIMK3IENQTSBiZW5jaG1hcmsgbGluZTwvZGl2PgogICAgICAgICAgPC9kaXY+CiAgICAgICAgPC9kaXY+CiAgICAgICAgPGRpdiBjbGFzcz0iYXJyb3ciPuKGkjwvZGl2PgogICAgICAgIDxkaXYgY2xhc3M9Im5vZGUgb3JhbmdlIHdpZGUtbm9kZSI+CiAgICAgICAgICA8ZGl2IGNsYXNzPSJub2RlLXRvb2wiPkluc3RhbnRseTwvZGl2PgogICAgICAgICAgPGRpdiBjbGFzcz0ibm9kZS10aXRsZSI+TXVsdGktQ2hhbm5lbCBTZXF1ZW5jZSBFeGVjdXRpb248L2Rpdj4KICAgICAgICAgIDxkaXYgY2xhc3M9Im5vZGUtc3ViIj5DbGF1ZGUtZ2VuZXJhdGVkIHZhcmlhYmxlcyBpbmplY3RlZCBwZXIgY29udGFjdCDCtyBpbmJveCByb3RhdGlvbiDCtyBkZWxpdmVyYWJpbGl0eSBtYW5hZ2VkPC9kaXY+CiAgICAgICAgICA8ZGl2IGNsYXNzPSJub2RlLXRhZ3MiPgogICAgICAgICAgICA8c3BhbiBjbGFzcz0ibm9kZS10YWciPlRvdWNoIDE6IFZlcnRpY2FsIGNhc2Ugc3R1ZHk8L3NwYW4+CiAgICAgICAgICAgIDxzcGFuIGNsYXNzPSJub2RlLXRhZyI+VG91Y2ggMjogTGlua2VkSW4gY29ubmVjdDwvc3Bhbj4KICAgICAgICAgICAgPHNwYW4gY2xhc3M9Im5vZGUtdGFnIj5Ub3VjaCAzOiBNZWNoYW5pc208L3NwYW4+CiAgICAgICAgICAgIDxzcGFuIGNsYXNzPSJub2RlLXRhZyI+VG91Y2ggNDogTGlua2VkSW4gbXNnPC9zcGFuPgogICAgICAgICAgICA8c3BhbiBjbGFzcz0ibm9kZS10YWciPlRvdWNoIDU6IFBhdHRlcm4gYnJlYWs8L3NwYW4+CiAgICAgICAgICAgIDxzcGFuIGNsYXNzPSJub2RlLXRhZyI+VG91Y2ggNjogVmFsdWUgYnJlYWt1cDwvc3Bhbj4KICAgICAgICAgIDwvZGl2PgogICAgICAgIDwvZGl2PgogICAgICA8L2Rpdj4KCiAgICAgIDwhLS0gUm93IEI6IHJlcGx5IGNsYXNzaWZpY2F0aW9uIC0tPgogICAgICA8ZGl2IGNsYXNzPSJncm91cC1sYWJlbCIgc3R5bGU9Im1hcmdpbi10b3A6OHB4OyI+QXR0aW8g4oCUIFJlcGx5IENsYXNzaWZpY2F0aW9uICZhbXA7IFJvdXRpbmc8L2Rpdj4KICAgICAgPGRpdiBjbGFzcz0icm93Ij4KICAgICAgICA8ZGl2IGNsYXNzPSJub2RlIGJsdWUiIHN0eWxlPSJtaW4td2lkdGg6MTQwcHg7IGFsaWduLXNlbGY6c3RyZXRjaDsiPgogICAgICAgICAgPGRpdiBjbGFzcz0ibm9kZS10b29sIj5BdHRpbzwvZGl2PgogICAgICAgICAgPGRpdiBjbGFzcz0ibm9kZS10aXRsZSI+UmVwbHkgSW50ZW50PGJyPkNsYXNzaWZpY2F0aW9uPC9kaXY+CiAgICAgICAgICA8ZGl2IGNsYXNzPSJub2RlLXN1YiI+QUkgY2xhc3NpZmllcyByZXBseSB0eXBlIG9uIHJlY2VpcHQg4oaSIHJvdXRlcyBhY2NvcmRpbmdseTwvZGl2PgogICAgICAgIDwvZGl2PgogICAgICAgIDxkaXYgY2xhc3M9ImFycm93Ij7ihpI8L2Rpdj4KICAgICAgICA8ZGl2IGNsYXNzPSJyZXBseS1ncmlkIiBzdHlsZT0iZmxleDoxOyI+CiAgICAgICAgICA8ZGl2IGNsYXNzPSJyZXBseS10eXBlIGhvdCI+CiAgICAgICAgICAgIDxkaXYgY2xhc3M9InJ0LWxhYmVsIj5Ib3Q8L2Rpdj4KICAgICAgICAgICAgRGVtbyByZXF1ZXN0PHNwYW4gY2xhc3M9Im5vdGlmIj5BbGVydDwvc3Bhbj48YnI+R1RNIG5vdGlmaWVkICZsdDsxNSBtaW4KICAgICAgICAgIDwvZGl2PgogICAgICAgICAgPGRpdiBjbGFzcz0icmVwbHktdHlwZSB3YXJtIj4KICAgICAgICAgICAgPGRpdiBjbGFzcz0icnQtbGFiZWwiPldhcm08L2Rpdj4KICAgICAgICAgICAgSW50ZXJlc3RlZCDCtyBub3QgeWV0PGJyPk51cnR1cmUgKyBmb2xsb3ctdXAgZGF0ZSBzZXQKICAgICAgICAgIDwvZGl2PgogICAgICAgICAgPGRpdiBjbGFzcz0icmVwbHktdHlwZSBvYmoiPgogICAgICAgICAgICA8ZGl2IGNsYXNzPSJydC1sYWJlbCI+T2JqZWN0aW9uPC9kaXY+CiAgICAgICAgICAgIEFnZW5jeSAvIGJ1ZGdldCAvIGluLWhvdXNlPGJyPk9iamVjdGlvbiBzZXF1ZW5jZSBmaXJlcwogICAgICAgICAgPC9kaXY+CiAgICAgICAgICA8ZGl2IGNsYXNzPSJyZXBseS10eXBlIGRpc3EiPgogICAgICAgICAgICA8ZGl2IGNsYXNzPSJydC1sYWJlbCI+RGlzcXVhbGlmaWVkPC9kaXY+CiAgICAgICAgICAgIFRhZ2dlZCDCtyByZW1vdmVkPGJyPlJlLWFjdGl2YXRpb24gZGF0ZSBsb2dnZWQKICAgICAgICAgIDwvZGl2PgogICAgICAgICAgPGRpdiBjbGFzcz0icmVwbHktdHlwZSIgc3R5bGU9ImJhY2tncm91bmQ6cmdiYSgxODMsMTM4LDI1NSwwLjA3KTtib3JkZXItY29sb3I6cmdiYSgxODMsMTM4LDI1NSwwLjI1KTtjb2xvcjp2YXIoLS1wdXJwbGUpOyI+CiAgICAgICAgICAgIDxkaXYgY2xhc3M9InJ0LWxhYmVsIiBzdHlsZT0iY29sb3I6dmFyKC0tcHVycGxlKTsiPlJlZGlyZWN0IC8gTXVsdGktdGhyZWFkPC9kaXY+CiAgICAgICAgICAgIFJlZmVycmVkIHRvIGFub3RoZXIgc3Rha2Vob2xkZXI8YnI+TmV3IGNvbnRhY3QgYWRkZWQgdG8gQXR0aW8gwrcgYWNjb3VudCByZS10aHJlYWRlZAogICAgICAgICAgPC9kaXY+CiAgICAgICAgPC9kaXY+CiAgICAgIDwvZGl2PgoKICAgIDwvZGl2PgogIDwvZGl2PgoKICA8ZGl2IGNsYXNzPSJjb25uZWN0b3IiPgogICAgPGRpdiBjbGFzcz0iY29ubmVjdG9yLWxlZnQiPjwvZGl2PgogICAgPGRpdiBjbGFzcz0iY29ubmVjdG9yLXJpZ2h0Ij48ZGl2IGNsYXNzPSJjb25uZWN0b3ItbGluZSI+PC9kaXY+aG90IGxlYWRzIOKGkiBkZW1vIOKGkiBDbGF1ZGUgY2FsbCBpbnRlbGxpZ2VuY2Ug4oaSIHBpcGVsaW5lPC9kaXY+CiAgPC9kaXY+CgogIDwhLS0g4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQCiAgICAgICBTVEVQIDMuNSDigJQgU0FMRVMgQ0FMTCBJTlRFTExJR0VOQ0UKICDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZAgLS0+CiAgPGRpdiBjbGFzcz0ic3RhZ2UiIGRhdGEtY29sb3I9ImJsdWUiPgogICAgPGRpdiBjbGFzcz0ic3RhZ2UtbGFiZWwiPgogICAgICA8ZGl2IGNsYXNzPSJzdGFnZS1udW0iPlN0ZXAgMy41PC9kaXY+CiAgICAgIDxkaXYgY2xhc3M9InN0YWdlLW5hbWUiPkRlbW8gJmFtcDs8YnI+Q2FsbCBJbnRlbDwvZGl2PgogICAgPC9kaXY+CiAgICA8ZGl2IGNsYXNzPSJzdGFnZS1ib2R5Ij4KICAgICAgPGRpdiBjbGFzcz0iZ3JvdXAtbGFiZWwiPkNsYXVkZSBBSSBMYXllciBDIOKAlCBTYWxlcyBDYWxsIEludGVsbGlnZW5jZSBBZ2VudDwvZGl2PgogICAgICA8ZGl2IGNsYXNzPSJyb3ciPgogICAgICAgIDxkaXYgY2xhc3M9Im5vZGUgYmx1ZSI+CiAgICAgICAgICA8ZGl2IGNsYXNzPSJub2RlLXRvb2wiPkRlbW8gQ2FsbDwvZGl2PgogICAgICAgICAgPGRpdiBjbGFzcz0ibm9kZS10aXRsZSI+Q2FsbCBUcmFuc2NyaXB0PC9kaXY+CiAgICAgICAgICA8ZGl2IGNsYXNzPSJub2RlLXN1YiI+NC1iZWF0IGRlbW8gaGVsZCDCtyB0cmFuc2NyaXB0IGNhcHR1cmVkIGF1dG9tYXRpY2FsbHk8L2Rpdj4KICAgICAgICAgIDxkaXYgY2xhc3M9Im5vZGUtdGFncyI+CiAgICAgICAgICAgIDxzcGFuIGNsYXNzPSJub2RlLXRhZyI+VmVydGljYWwgcHJvb2Y8L3NwYW4+CiAgICAgICAgICAgIDxzcGFuIGNsYXNzPSJub2RlLXRhZyI+U3BlZWQgYWR2YW50YWdlPC9zcGFuPgogICAgICAgICAgICA8c3BhbiBjbGFzcz0ibm9kZS10YWciPlJpc2sgcmV2ZXJzYWw8L3NwYW4+CiAgICAgICAgICAgIDxzcGFuIGNsYXNzPSJub2RlLXRhZyI+RW50cnkgY2FtcGFpZ24gY2xvc2U8L3NwYW4+CiAgICAgICAgICA8L2Rpdj4KICAgICAgICA8L2Rpdj4KICAgICAgICA8ZGl2IGNsYXNzPSJhcnJvdyI+4oaSPC9kaXY+CiAgICAgICAgPGRpdiBjbGFzcz0iY2xhdWRlLWNhcmQiPgogICAgICAgICAgPGRpdiBjbGFzcz0iY2xhdWRlLWxhYmVsIj5DbGF1ZGUgwrcgU2FsZXMgQ2FsbCBJbnRlbGxpZ2VuY2UgQWdlbnQ8L2Rpdj4KICAgICAgICAgIDxkaXYgY2xhc3M9ImNsYXVkZS10aXRsZSI+VHJhbnNjcmlwdCBBbmFseXNpcyDihpIgU3RydWN0dXJlZCBDUk0gTm90ZXM8L2Rpdj4KICAgICAgICAgIDxkaXYgY2xhc3M9ImNsYXVkZS1pbyI+CiAgICAgICAgICAgIDxkaXYgY2xhc3M9ImNsYXVkZS1pbiI+RnVsbCBjYWxsIHRyYW5zY3JpcHQgwrcgZGVtbyBzdGFnZSDCtyB2ZXJ0aWNhbDwvZGl2PgogICAgICAgICAgICA8ZGl2IGNsYXNzPSJjbGF1ZGUtb3V0Ij5PYmplY3Rpb25zIGlkZW50aWZpZWQgwrcgYnV5aW5nIHNpZ25hbHMgwrcgYnVkZ2V0IGluZGljYXRvcnMgwrcgdXJnZW5jeSBsZXZlbCDCtyBzdHJ1Y3R1cmVkIEF0dGlvIG5vdGVzIHdyaXR0ZW4gYXV0b21hdGljYWxseTwvZGl2PgogICAgICAgICAgPC9kaXY+CiAgICAgICAgPC9kaXY+CiAgICAgICAgPGRpdiBjbGFzcz0iYXJyb3ciPuKGkjwvZGl2PgogICAgICAgIDxkaXYgY2xhc3M9Im5vZGUgYmx1ZSB3aWRlLW5vZGUiPgogICAgICAgICAgPGRpdiBjbGFzcz0ibm9kZS10b29sIj5BdHRpbyBDUk08L2Rpdj4KICAgICAgICAgIDxkaXYgY2xhc3M9Im5vZGUtdGl0bGUiPlBpcGVsaW5lIFN0YWdlIENyZWF0ZWQ8L2Rpdj4KICAgICAgICAgIDxkaXYgY2xhc3M9Im5vZGUtc3ViIj5EZWFsIGNyZWF0ZWQgd2l0aCBDbGF1ZGUtd3JpdHRlbiBub3RlcyDCtyBmaXJzdC1wYXNzIGVzdGltYXRlcyBmcm9tIGNhbGwgaW50ZWxsaWdlbmNlLCB2YWxpZGF0ZWQgZHVyaW5nIHBpcGVsaW5lIHByb2dyZXNzaW9uPC9kaXY+CiAgICAgICAgICA8ZGl2IGNsYXNzPSJub2RlLXRhZ3MiPgogICAgICAgICAgICA8c3BhbiBjbGFzcz0ibm9kZS10YWciPlN0YWdlOiBEZW1vIENvbXBsZXRlPC9zcGFuPgogICAgICAgICAgICA8c3BhbiBjbGFzcz0ibm9kZS10YWciPk5leHQgc3RlcCBhdXRvLXNldDwvc3Bhbj4KICAgICAgICAgICAgPHNwYW4gY2xhc3M9Im5vZGUtdGFnIj5Pd25lciBhc3NpZ25lZDwvc3Bhbj4KICAgICAgICAgIDwvZGl2PgogICAgICAgIDwvZGl2PgogICAgICA8L2Rpdj4KICAgIDwvZGl2PgogIDwvZGl2PgoKICA8ZGl2IGNsYXNzPSJjb25uZWN0b3IiPgogICAgPGRpdiBjbGFzcz0iY29ubmVjdG9yLWxlZnQiPjwvZGl2PgogICAgPGRpdiBjbGFzcz0iY29ubmVjdG9yLXJpZ2h0Ij48ZGl2IGNsYXNzPSJjb25uZWN0b3ItbGluZSI+PC9kaXY+cGlwZWxpbmUgZGVhbHMgZmVlZCBmb3JlY2FzdGluZyBsYXllcjwvZGl2PgogIDwvZGl2PgoKICA8IS0tIOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkAogICAgICAgU1RFUCA0IOKAlCBQSVBFTElORSBGT1JFQ0FTVElORwogIOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkCAtLT4KICA8ZGl2IGNsYXNzPSJzdGFnZSIgZGF0YS1jb2xvcj0iYmx1ZSI+CiAgICA8ZGl2IGNsYXNzPSJzdGFnZS1sYWJlbCI+CiAgICAgIDxkaXYgY2xhc3M9InN0YWdlLW51bSI+U3RlcCAwNDwvZGl2PgogICAgICA8ZGl2IGNsYXNzPSJzdGFnZS1uYW1lIj5QaXBlbGluZTxicj5Gb3JlY2FzdGluZzwvZGl2PgogICAgPC9kaXY+CiAgICA8ZGl2IGNsYXNzPSJzdGFnZS1ib2R5Ij4KICAgICAgPGRpdiBjbGFzcz0iZ3JvdXAtbGFiZWwiPkF0dGlvIFBpcGVsaW5lIOKGkiBSZXZlbnVlIFByb2plY3Rpb248L2Rpdj4KICAgICAgPGRpdiBjbGFzcz0icm93Ij4KICAgICAgICA8ZGl2IGNsYXNzPSJub2RlIGJsdWUiPgogICAgICAgICAgPGRpdiBjbGFzcz0ibm9kZS10b29sIj5BdHRpbyDCtyBQaXBlbGluZSBTdGFnZXM8L2Rpdj4KICAgICAgICAgIDxkaXYgY2xhc3M9Im5vZGUtdGl0bGUiPkxpdmUgRGVhbCBEYXRhPC9kaXY+CiAgICAgICAgICA8ZGl2IGNsYXNzPSJub2RlLXN1YiI+QWxsIG9wZW4gZGVhbHMgdHJhY2tlZCB3aXRoIHN0YWdlIHByb2JhYmlsaXR5IHdlaWdodHMgYXBwbGllZCBhdXRvbWF0aWNhbGx5PC9kaXY+CiAgICAgICAgPC9kaXY+CiAgICAgICAgPGRpdiBjbGFzcz0iYXJyb3ciPuKGkjwvZGl2PgogICAgICAgIDxkaXYgY2xhc3M9ImZvcmVjYXN0LXJvdyIgc3R5bGU9ImZsZXg6MTsiPgogICAgICAgICAgPGRpdiBjbGFzcz0iZm9yZWNhc3QtY2VsbCI+CiAgICAgICAgICAgIDxkaXYgY2xhc3M9ImZjLWxhYmVsIj5EZWFsIFByb2JhYmlsaXR5PC9kaXY+CiAgICAgICAgICAgIDxkaXYgY2xhc3M9ImZjLXZhbCI+Rmlyc3QtcGFzcyBlc3RpbWF0ZSDCtyB2YWxpZGF0ZWQgYXMgZGVhbCBwcm9ncmVzc2VzPC9kaXY+CiAgICAgICAgICA8L2Rpdj4KICAgICAgICAgIDxkaXYgY2xhc3M9ImZvcmVjYXN0LWNlbGwiPgogICAgICAgICAgICA8ZGl2IGNsYXNzPSJmYy1sYWJlbCI+RGVhbCBTaXplPC9kaXY+CiAgICAgICAgICAgIDxkaXYgY2xhc3M9ImZjLXZhbCI+Rmlyc3QtcGFzcyBmcm9tIGNhbGwgaW50ZWxsaWdlbmNlIMK3IG1hdHVyaXR5LWFkanVzdGVkPC9kaXY+CiAgICAgICAgICA8L2Rpdj4KICAgICAgICAgIDxkaXYgY2xhc3M9ImZvcmVjYXN0LWNlbGwiPgogICAgICAgICAgICA8ZGl2IGNsYXNzPSJmYy1sYWJlbCI+RXhwZWN0ZWQgQ2xvc2U8L2Rpdj4KICAgICAgICAgICAgPGRpdiBjbGFzcz0iZmMtdmFsIj5GaXJzdC1wYXNzIGVzdGltYXRlIMK3IHJlZmluZWQgdGhyb3VnaCBwaXBlbGluZSBzdGFnZXM8L2Rpdj4KICAgICAgICAgIDwvZGl2PgogICAgICAgIDwvZGl2PgogICAgICAgIDxkaXYgY2xhc3M9ImFycm93Ij7ihpI8L2Rpdj4KICAgICAgICA8ZGl2IGNsYXNzPSJub2RlIGJsdWUiPgogICAgICAgICAgPGRpdiBjbGFzcz0ibm9kZS10b29sIj5PdXRwdXQ8L2Rpdj4KICAgICAgICAgIDxkaXYgY2xhc3M9Im5vZGUtdGl0bGUiPk1vbnRobHkgUmV2ZW51ZSBQcm9qZWN0aW9uPC9kaXY+CiAgICAgICAgICA8ZGl2IGNsYXNzPSJub2RlLXN1YiI+Um9sbGluZyA5MC1kYXkgcGlwZWxpbmUgZm9yZWNhc3QgwrcgcGlwZWxpbmUgY292ZXJhZ2UgcmF0aW8gwrcgd2Vla2x5IEdUTSByZXZpZXc8L2Rpdj4KICAgICAgICAgIDxkaXYgY2xhc3M9Im5vZGUtdGFncyI+CiAgICAgICAgICAgIDxzcGFuIGNsYXNzPSJub2RlLXRhZyI+Q292ZXJhZ2U6IDEwOjEgdGFyZ2V0PC9zcGFuPgogICAgICAgICAgICA8c3BhbiBjbGFzcz0ibm9kZS10YWciPldlZWtseSBHVE0gcmV2aWV3PC9zcGFuPgogICAgICAgICAgPC9kaXY+CiAgICAgICAgPC9kaXY+CiAgICAgICAgPGRpdiBjbGFzcz0iYXJyb3ciPis8L2Rpdj4KICAgICAgICA8ZGl2IGNsYXNzPSJub2RlIGJsdWUiIHN0eWxlPSJib3JkZXItY29sb3I6cmdiYSg3MSwxOTcsMjU1LDAuMzUpO2JhY2tncm91bmQ6cmdiYSg3MSwxOTcsMjU1LDAuMDcpOyI+CiAgICAgICAgICA8ZGl2IGNsYXNzPSJub2RlLXRvb2wiPkdUTSBDYXBhY2l0eSBDaGVjazwvZGl2PgogICAgICAgICAgPGRpdiBjbGFzcz0ibm9kZS10aXRsZSI+UGlwZWxpbmUgdnMgU2FsZXMgQ2FwYWNpdHk8L2Rpdj4KICAgICAgICAgIDxkaXYgY2xhc3M9Im5vZGUtc3ViIj5BdHRpbyBwaXBlbGluZSBkYXRhIGNyb3NzLXJlZmVyZW5jZWQgYWdhaW5zdCBzYWxlcyBjYXBhY2l0eSBhc3N1bXB0aW9ucyB0byBmbGFnIGhlYWx0aCBlYXJseTwvZGl2PgogICAgICAgICAgPGRpdiBjbGFzcz0ibm9kZS10YWdzIj4KICAgICAgICAgICAgPHNwYW4gY2xhc3M9Im5vZGUtdGFnIj5NZWV0aW5ncyByZXF1aXJlZDwvc3Bhbj4KICAgICAgICAgICAgPHNwYW4gY2xhc3M9Im5vZGUtdGFnIj5QaXBlbGluZSBjb3ZlcmFnZSBoZWFsdGg8L3NwYW4+CiAgICAgICAgICAgIDxzcGFuIGNsYXNzPSJub2RlLXRhZyI+UmV2ZW51ZSBjYXBhY2l0eSBlc3RpbWF0ZTwvc3Bhbj4KICAgICAgICAgIDwvZGl2PgogICAgICAgIDwvZGl2PgogICAgICA8L2Rpdj4KICAgIDwvZGl2PgogIDwvZGl2PgoKICA8ZGl2IGNsYXNzPSJjb25uZWN0b3IiPgogICAgPGRpdiBjbGFzcz0iY29ubmVjdG9yLWxlZnQiPjwvZGl2PgogICAgPGRpdiBjbGFzcz0iY29ubmVjdG9yLXJpZ2h0Ij48ZGl2IGNsYXNzPSJjb25uZWN0b3ItbGluZSI+PC9kaXY+Y2xvc2VkIGRlYWxzICh3b24gKyBsb3N0KSBmZWVkIHRoZSBvcHRpbWl6YXRpb24gbG9vcDwvZGl2PgogIDwvZGl2PgoKICA8IS0tIOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkAogICAgICAgU1RFUCA1IOKAlCBXSU4vTE9TUyBGRUVEQkFDSyAmIFNFTEYtT1BUSU1JWkFUSU9OCiAg4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQIC0tPgogIDxkaXYgY2xhc3M9InN0YWdlIiBkYXRhLWNvbG9yPSJyZWQiPgogICAgPGRpdiBjbGFzcz0ic3RhZ2UtbGFiZWwiPgogICAgICA8ZGl2IGNsYXNzPSJzdGFnZS1udW0iPlN0ZXAgMDU8L2Rpdj4KICAgICAgPGRpdiBjbGFzcz0ic3RhZ2UtbmFtZSI+RmVlZGJhY2sgJmFtcDs8YnI+T3B0aW1pemF0aW9uPC9kaXY+CiAgICA8L2Rpdj4KICAgIDxkaXYgY2xhc3M9InN0YWdlLWJvZHkiPgoKICAgICAgPGRpdiBjbGFzcz0iZ3JvdXAtbGFiZWwiPldpbiAvIExvc3MgQW5hbHlzaXMg4oaSIElDUCBFdm9sdXRpb24g4oaSIFNlcXVlbmNlIEltcHJvdmVtZW50PC9kaXY+CiAgICAgIDxkaXYgY2xhc3M9ImZlZWRiYWNrLXJvdyI+CgogICAgICAgIDxkaXYgY2xhc3M9Im5vZGUgcmVkIj4KICAgICAgICAgIDxkaXYgY2xhc3M9Im5vZGUtdG9vbCI+QXR0aW8gwrcgQ2xvc2VkIERlYWxzPC9kaXY+CiAgICAgICAgICA8ZGl2IGNsYXNzPSJub2RlLXRpdGxlIj5Xb24gKyBMb3N0PGJyPk91dGNvbWVzIExvZ2dlZDwvZGl2PgogICAgICAgICAgPGRpdiBjbGFzcz0ibm9kZS1zdWIiPkV2ZXJ5IGNsb3NlZCBkZWFsIHRyaWdnZXJzIENsYXkgd29ya2Zsb3cgYXV0b21hdGljYWxseSDCtyBmaXJtb2dyYXBoaWMgKyBiZWhhdmlvcmFsIGRhdGEgY2FwdHVyZWQ8L2Rpdj4KICAgICAgICA8L2Rpdj4KICAgICAgICA8ZGl2IGNsYXNzPSJhcnJvdyIgc3R5bGU9ImFsaWduLXNlbGY6Y2VudGVyOyI+4oaSPC9kaXY+CiAgICAgICAgPGRpdiBjbGFzcz0ibm9kZSBncmVlbiIgc3R5bGU9ImFsaWduLXNlbGY6c3RyZXRjaDsiPgogICAgICAgICAgPGRpdiBjbGFzcz0ibm9kZS10b29sIj5DbGF5IMK3IE91dGNvbWUgQWdncmVnYXRpb248L2Rpdj4KICAgICAgICAgIDxkaXYgY2xhc3M9Im5vZGUtdGl0bGUiPk1vbnRobHkgV2luL0xvc3M8YnI+Q2x1c3RlciBBbmFseXNpczwvZGl2PgogICAgICAgICAgPGRpdiBjbGFzcz0ibm9kZS1zdWIiPldvbiBhY2NvdW50cyB2cyBsb3N0IGFjY291bnRzIGNsdXN0ZXJlZCBieSBmaXJtb2dyYXBoaWMsIGJlaGF2aW9yYWwsIGFuZCBzaWduYWwgZGF0YSDCtyB3aGljaCBzaWduYWxzIGFyZSBhY3R1YWxseSBwcmVkaWN0aXZlPzwvZGl2PgogICAgICAgIDwvZGl2PgogICAgICAgIDxkaXYgY2xhc3M9ImFycm93IiBzdHlsZT0iYWxpZ24tc2VsZjpjZW50ZXI7Ij7ihpI8L2Rpdj4KICAgICAgICA8ZGl2IGNsYXNzPSJjbGF1ZGUtY2FyZCIgc3R5bGU9ImFsaWduLXNlbGY6c3RyZXRjaDsiPgogICAgICAgICAgPGRpdiBjbGFzcz0iY2xhdWRlLWxhYmVsIj5DbGF1ZGUgwrcgUGF0dGVybiBBbmFseXNpcyBBZ2VudDwvZGl2PgogICAgICAgICAgPGRpdiBjbGFzcz0iY2xhdWRlLXRpdGxlIj5SZXZlbnVlIEludGVsbGlnZW5jZTwvZGl2PgogICAgICAgICAgPGRpdiBjbGFzcz0iY2xhdWRlLWlvIj4KICAgICAgICAgICAgPGRpdiBjbGFzcz0iY2xhdWRlLWluIj5XaW4vbG9zcyBkYXRhIMK3IElDUCBzZWdtZW50IGJyZWFrZG93biDCtyB0cmlnZ2VyIHNpZ25hbHMgwrcgc2VxdWVuY2UgdmFyaWFudCBwZXJmb3JtYW5jZTwvZGl2PgogICAgICAgICAgICA8ZGl2IGNsYXNzPSJjbGF1ZGUtb3V0Ij5XaGljaCBJQ1Agc2VnbWVudCBjb252ZXJ0ZWQgYmVzdCDCtyB3aGljaCB0cmlnZ2VyIHNpZ25hbHMgZHJvdmUgZGVtb3Mgwrcgd2hpY2ggbWVzc2FnaW5nIHdvcmtlZCDCtyB1bmRlcnBlcmZvcm1pbmcgdG91Y2hlcyBmbGFnZ2VkIGZvciByZXdyaXRlPC9kaXY+CiAgICAgICAgICA8L2Rpdj4KICAgICAgICA8L2Rpdj4KICAgICAgICA8ZGl2IGNsYXNzPSJhcnJvdyIgc3R5bGU9ImFsaWduLXNlbGY6Y2VudGVyOyI+4oaSPC9kaXY+CiAgICAgICAgPGRpdiBzdHlsZT0iZGlzcGxheTpmbGV4O2ZsZXgtZGlyZWN0aW9uOmNvbHVtbjtnYXA6NXB4O2ZsZXg6MTthbGlnbi1zZWxmOnN0cmV0Y2g7Ij4KICAgICAgICAgIDxkaXYgY2xhc3M9Im5vZGUgcmVkIiBzdHlsZT0iZmxleDoxOyI+CiAgICAgICAgICAgIDxkaXYgY2xhc3M9Im5vZGUtdG9vbCI+SUNQIEV2b2x1dGlvbjwvZGl2PgogICAgICAgICAgICA8ZGl2IGNsYXNzPSJub2RlLXRpdGxlIj5JQ1AgdjIg4oaSIHYzIOKGkiB2NDwvZGl2PgogICAgICAgICAgICA8ZGl2IGNsYXNzPSJub2RlLXN1YiI+U2NvcmluZyB3ZWlnaHRzIHVwZGF0ZWQgbW9udGhseSBmcm9tIHJlYWwgb3V0Y29tZXMgwrcgbm90IGFzc3VtcHRpb25zIMK3IGZlZWRzIGJhY2sgdG8gU3RlcCAxIHNjb3Jpbmc8L2Rpdj4KICAgICAgICAgIDwvZGl2PgogICAgICAgICAgPGRpdiBjbGFzcz0ibm9kZSByZWQiIHN0eWxlPSJmbGV4OjE7Ij4KICAgICAgICAgICAgPGRpdiBjbGFzcz0ibm9kZS10b29sIj5TZXF1ZW5jZSBPcHRpbWl6YXRpb248L2Rpdj4KICAgICAgICAgICAgPGRpdiBjbGFzcz0ibm9kZS10aXRsZSI+VW5kZXJwZXJmb3JtaW5nIFRvdWNoZXMgUmV3cml0dGVuPC9kaXY+CiAgICAgICAgICAgIDxkaXYgY2xhc3M9Im5vZGUtc3ViIj5Ub3VjaCByZXBseSByYXRlICZsdDszJSDihpIgZmxhZ2dlZCDCtyBzdWJqZWN0IGxpbmUgb3BlbiByYXRlICZsdDszMCUg4oaSIEEvQiB0ZXN0ZWQgwrcgc2VxdWVuY2UgbGlicmFyeSBjb250aW51b3VzbHkgaW1wcm92ZWQ8L2Rpdj4KICAgICAgICAgIDwvZGl2PgogICAgICAgIDwvZGl2PgoKICAgICAgPC9kaXY+CgogICAgICA8IS0tIGNhZGVuY2UgLS0+CiAgICAgIDxkaXYgY2xhc3M9InJvdyIgc3R5bGU9Im1hcmdpbi10b3A6MTBweDsgYmFja2dyb3VuZDp2YXIoLS1zdXJmYWNlMik7IGJvcmRlcjoxcHggc29saWQgdmFyKC0tYm9yZGVyKTsgYm9yZGVyLXJhZGl1czo3cHg7IHBhZGRpbmc6MTBweCAxNHB4OyBnYXA6MjBweDsgZmxleC13cmFwOndyYXA7Ij4KICAgICAgICA8ZGl2IHN0eWxlPSJmb250LXNpemU6OXB4O3RleHQtdHJhbnNmb3JtOnVwcGVyY2FzZTtsZXR0ZXItc3BhY2luZzowLjFlbTtjb2xvcjp2YXIoLS10ZXh0LW11dGVkKTtmbGV4LWJhc2lzOjEwMCU7Ij5TZWxmLUltcHJvdmVtZW50IENhZGVuY2U8L2Rpdj4KICAgICAgICA8ZGl2IHN0eWxlPSJmb250LXNpemU6MTBweDtjb2xvcjp2YXIoLS10ZXh0LWRpbSk7Ij48c3BhbiBzdHlsZT0iY29sb3I6dmFyKC0tcmVkKTtmb250LXdlaWdodDo1MDA7Ij5XZWVrbHk8L3NwYW4+IOKAlCBJbnN0YW50bHkgcmVwbHkgcmF0ZSByZXZpZXcg4oaSIENsYXkgZmxhZ3MgdW5kZXJwZXJmb3JtaW5nIHRvdWNoZXM8L2Rpdj4KICAgICAgICA8ZGl2IHN0eWxlPSJmb250LXNpemU6MTBweDtjb2xvcjp2YXIoLS10ZXh0LWRpbSk7Ij48c3BhbiBzdHlsZT0iY29sb3I6dmFyKC0tcmVkKTtmb250LXdlaWdodDo1MDA7Ij5Nb250aGx5PC9zcGFuPiDigJQgV2luL2xvc3MgY2x1c3RlciDihpIgSUNQIHdlaWdodCByZXZpZXcg4oaSIHRyaWdnZXIgY29udmVyc2lvbiByYW5raW5nPC9kaXY+CiAgICAgICAgPGRpdiBzdHlsZT0iZm9udC1zaXplOjEwcHg7Y29sb3I6dmFyKC0tdGV4dC1kaW0pOyI+PHNwYW4gc3R5bGU9ImNvbG9yOnZhcigtLXJlZCk7Zm9udC13ZWlnaHQ6NTAwOyI+UXVhcnRlcmx5PC9zcGFuPiDigJQgRnVsbCBJQ1AgdmVyc2lvbiBpbmNyZW1lbnQg4oaSIG5ldyBzaWduYWxzIGFkZGVkIOKGkiBvdXRyZWFjaCBtYXRyaXggZXhwYW5kZWQ8L2Rpdj4KICAgICAgPC9kaXY+CgogICAgICA8IS0tIHBvc3Qtc2FsZSBub3RlIC0tPgogICAgICA8ZGl2IHN0eWxlPSJtYXJnaW4tdG9wOjhweDtkaXNwbGF5OmlubGluZS1mbGV4O2FsaWduLWl0ZW1zOmNlbnRlcjtnYXA6NnB4O2JhY2tncm91bmQ6cmdiYSgxMDAsMTAwLDEyMCwwLjA4KTtib3JkZXI6MXB4IGRhc2hlZCB2YXIoLS1ib3JkZXItbGlnaHQpO2JvcmRlci1yYWRpdXM6NXB4O3BhZGRpbmc6NnB4IDEycHg7Zm9udC1zaXplOjEwcHg7Y29sb3I6dmFyKC0tdGV4dC1kaW0pOyI+CiAgICAgICAgPHNwYW4gc3R5bGU9Im9wYWNpdHk6MC41OyI+4oaXPC9zcGFuPiBQb3N0LWNhbXBhaWduIGV4cGFuc2lvbiBhbmQgcmVmZXJyYWwgbW90aW9ucyBydW4gYXMgYSBwYXJhbGxlbCBwcm9jZXNzIOKAlCBub3QgcGFydCBvZiB0aGlzIGFjcXVpc2l0aW9uIGVuZ2luZQogICAgICA8L2Rpdj4KCiAgICA8L2Rpdj4KICA8L2Rpdj4KCjwvZGl2PjwhLS0gL2NhbnZhcyAtLT4KCjxkaXYgY2xhc3M9ImZvb3RlciI+CiAgPHNwYW4+wqkgMjAyNiBTaGFoaW4gRXl2YXp6YWRlaCA8c3BhbiBzdHlsZT0iY29sb3I6dmFyKC0tdGV4dC1tdXRlZCk7bWFyZ2luOjAgNnB4OyI+w5c8L3NwYW4+IFdlUHVzaDwvc3Bhbj4KICA8c3BhbiBzdHlsZT0iY29sb3I6dmFyKC0tdGV4dC1tdXRlZCk7Ij5HVE0gRW5naW5lIMK3IFNpZ25hbC1Ecml2ZW4gQWNxdWlzaXRpb24gQXJjaGl0ZWN0dXJlIMK3IENvbmZpZGVudGlhbDwvc3Bhbj4KPC9kaXY+Cgo8ZGl2IHN0eWxlPSJtYXgtd2lkdGg6MTMwMHB4O21hcmdpbjoyMHB4IGF1dG8gMDtwYWRkaW5nOjE2cHggMCA0MHB4O2JvcmRlci10b3A6MXB4IHNvbGlkIHZhcigtLWJvcmRlcik7Ij4KICA8ZGl2IHN0eWxlPSJmb250LXNpemU6OXB4O3RleHQtdHJhbnNmb3JtOnVwcGVyY2FzZTtsZXR0ZXItc3BhY2luZzowLjEyZW07Y29sb3I6dmFyKC0tdGV4dC1tdXRlZCk7bWFyZ2luLWJvdHRvbToxMHB4OyI+SW1wbGVtZW50YXRpb24gUmVhbGl0eTwvZGl2PgogIDx1bCBzdHlsZT0ibGlzdC1zdHlsZTpub25lO2Rpc3BsYXk6ZmxleDtmbGV4LWRpcmVjdGlvbjpjb2x1bW47Z2FwOjZweDsiPgogICAgPGxpIHN0eWxlPSJmb250LXNpemU6MTBweDtjb2xvcjp2YXIoLS10ZXh0LWRpbSk7bGluZS1oZWlnaHQ6MS42O2Rpc3BsYXk6ZmxleDtnYXA6OHB4OyI+PHNwYW4gc3R5bGU9ImNvbG9yOnZhcigtLXRleHQtbXV0ZWQpO2ZsZXgtc2hyaW5rOjA7Ij7igJQ8L3NwYW4+VGhpcyBhcmNoaXRlY3R1cmUgaXMgYSBkZXN0aW5hdGlvbiwgbm90IGEgZGF5LW9uZSBkZXBsb3ltZW50IOKAlCBpdCBnZXRzIGJ1aWx0IGluIGxheWVycyB0aGF0IG1pcnJvciB0aGUgdGhyZWUgcmV2ZW51ZSBwaGFzZXMuPC9saT4KICAgIDxsaSBzdHlsZT0iZm9udC1zaXplOjEwcHg7Y29sb3I6dmFyKC0tdGV4dC1kaW0pO2xpbmUtaGVpZ2h0OjEuNjtkaXNwbGF5OmZsZXg7Z2FwOjhweDsiPjxzcGFuIHN0eWxlPSJjb2xvcjp2YXIoLS10ZXh0LW11dGVkKTtmbGV4LXNocmluazowOyI+4oCUPC9zcGFuPlRoZSBBSSBpbnRlcnByZXRhdGlvbiBsYXllcnMgYmVjb21lIG1lYW5pbmdmdWwgb25seSB3aGVuIGRhdGEgdm9sdW1lIHN1cHBvcnRzIHRoZW0uIEEgc2NvcmluZyBtb2RlbCBidWlsdCBvbiBlaWdodCBkZWFscyBpcyBub2lzZS48L2xpPgogICAgPGxpIHN0eWxlPSJmb250LXNpemU6MTBweDtjb2xvcjp2YXIoLS10ZXh0LWRpbSk7bGluZS1oZWlnaHQ6MS42O2Rpc3BsYXk6ZmxleDtnYXA6OHB4OyI+PHNwYW4gc3R5bGU9ImNvbG9yOnZhcigtLXRleHQtbXV0ZWQpO2ZsZXgtc2hyaW5rOjA7Ij7igJQ8L3NwYW4+VGhlIGh1bWFuIHJ1bm5pbmcgdGhpcyBzeXN0ZW0gaXMgdGhlIGludGVsbGlnZW5jZSBsYXllciB1bnRpbCB0aGUgZmVlZGJhY2sgbG9vcHMgaGF2ZSBlbm91Z2ggb3V0Y29tZXMgdG8gc2VsZi1pbmZvcm0g4oCUIHR5cGljYWxseSBNb250aCA2IHRvIDEyLjwvbGk+CiAgICA8bGkgc3R5bGU9ImZvbnQtc2l6ZToxMHB4O2NvbG9yOnZhcigtLXRleHQtZGltKTtsaW5lLWhlaWdodDoxLjY7ZGlzcGxheTpmbGV4O2dhcDo4cHg7Ij48c3BhbiBzdHlsZT0iY29sb3I6dmFyKC0tdGV4dC1tdXRlZCk7ZmxleC1zaHJpbms6MDsiPuKAlDwvc3Bhbj5UaGlzIGRpYWdyYW0gc2VsbHMgdHdvIHRoaW5ncyBzaW11bHRhbmVvdXNseTogdGhlIGFiaWxpdHkgdG8gZ2VuZXJhdGUgcmV2ZW51ZSBuZXh0IG1vbnRoLCBhbmQgYSBHVE0gYXNzZXQgdGhhdCBjb21wb3VuZHMgd2l0aCBldmVyeSBkZWFsIGNsb3NlZC48L2xpPgogICAgPGxpIHN0eWxlPSJmb250LXNpemU6MTBweDtjb2xvcjp2YXIoLS10ZXh0LWRpbSk7bGluZS1oZWlnaHQ6MS42O2Rpc3BsYXk6ZmxleDtnYXA6OHB4OyI+PHNwYW4gc3R5bGU9ImNvbG9yOnZhcigtLXRleHQtbXV0ZWQpO2ZsZXgtc2hyaW5rOjA7Ij7igJQ8L3NwYW4+VGhlIHNob3J0IGdhbWUgZnVuZHMgdGhlIGxvbmcgZ2FtZS4gVGhlIGxvbmcgZ2FtZSBtYWtlcyB0aGUgc2hvcnQgZ2FtZSBlYXNpZXIgZXZlcnkgcXVhcnRlci48L2xpPgogICAgPGxpIHN0eWxlPSJmb250LXNpemU6MTBweDtjb2xvcjp2YXIoLS10ZXh0LWRpbSk7bGluZS1oZWlnaHQ6MS42O2Rpc3BsYXk6ZmxleDtnYXA6OHB4OyI+PHNwYW4gc3R5bGU9ImNvbG9yOnZhcigtLXRleHQtbXV0ZWQpO2ZsZXgtc2hyaW5rOjA7Ij7igJQ8L3NwYW4+QnVpbHQgcXVpY2tseSBhcyBhIGNvbmNlcHR1YWwgb3ZlcnZpZXcg4oCUIHByb2R1Y3Rpb24tZ3JhZGUgaW1wbGVtZW50YXRpb24gcmVxdWlyZXMgZGVlcGVyIGl0ZXJhdGlvbiBhbmQgY2FsaWJyYXRpb24gd2l0aCByZWFsIHBlcmZvcm1hbmNlIGRhdGEuPC9saT4KICAgIDxsaSBzdHlsZT0iZm9udC1zaXplOjEwcHg7Y29sb3I6dmFyKC0tdGV4dC1kaW0pO2xpbmUtaGVpZ2h0OjEuNjtkaXNwbGF5OmZsZXg7Z2FwOjhweDsiPjxzcGFuIHN0eWxlPSJjb2xvcjp2YXIoLS10ZXh0LW11dGVkKTtmbGV4LXNocmluazowOyI+4oCUPC9zcGFuPkNvbnRpbnVvdXMgaHVtYW4gaW50ZXJwcmV0YXRpb24gb2Ygc2lnbmFscyBhbmQgb3V0Y29tZXMgaXMgbm90IGEgbGltaXRhdGlvbiBvZiB0aGUgc3lzdGVtLiBJdCBpcyB0aGUgc3lzdGVtLjwvbGk+CiAgPC91bD4KPC9kaXY+Cgo8L2JvZHk+CjwvaHRtbD4K" style="flex:1;border:none;width:100%;height:100%;"></iframe>
+</div>
+    </div>
+  </section>
+
+  <!-- 10 -->
+  <section class="section" id="hypotheses">
+    <div class="section-header">
+      <span class="section-num">10</span>
+      <h2 class="section-title">Key Hypotheses to Validate</h2>
+    </div>
+    <p>These are the bets the strategy is built on. Each gets validated or killed within 90 days. Fast learning and fast reallocation is what separates a plan that works from one that doesn't.</p>
+    <table>
+      <thead><tr><th>Hypothesis</th><th>How to test</th><th>Kill signal</th><th>Priority</th></tr></thead>
+      <tbody>
+        <tr><td>100 campaigns contain a clear pattern mappable to firmographic signals</td><td>Attio cluster analysis, Week 1</td><td>No pattern → broaden ICP before outbound</td><td><span class="priority-dot dot-high"></span>Critical</td></tr>
+        <tr><td>Beauty/cosmetics closes fastest and cheapest of all verticals</td><td>Compare close rate + cycle length per vertical in Attio</td><td>Another vertical outperforms → reorder tier priority</td><td><span class="priority-dot dot-high"></span>Critical</td></tr>
+        <tr><td>Expansion revenue velocity exceeds new logo velocity</td><td>Run both motions in parallel from Day 1, compare at Day 60</td><td>New logo closes faster → rebalance resource allocation</td><td><span class="priority-dot dot-high"></span>Critical</td></tr>
+        <tr><td>Trigger-based outreach outperforms cold outreach 3x+</td><td>A/B: trigger-activated vs equivalent ICP cold from Week 2</td><td>Less than 1.5x difference → reduce Apollo trigger investment</td><td><span class="priority-dot dot-med"></span>High</td></tr>
+        <tr><td>Standard Entry Campaign reduces time-to-close vs custom approach</td><td>Test with next 10 prospects vs historical average</td><td>No improvement → keep customizing first campaigns</td><td><span class="priority-dot dot-med"></span>High</td></tr>
+        <tr><td>Own event produces 3+ qualified pipeline opportunities within 90 days</td><td>Host Q3 2026 event, track attributable pipeline for 90 days</td><td>Below 3 opps → events deprioritized in budget allocation</td><td><span class="priority-dot dot-med"></span>Medium</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 11 -->
+  <section class="section" id="math">
+    <div class="section-header">
+      <span class="section-num">11</span>
+      <h2 class="section-title">Revenue Math</h2>
+    </div>
+    <div class="callout">
+      The north star metric is not "leads generated" — it's <strong>Active Recurring Advertisers</strong>: brands that have run 2+ campaigns in a rolling 6-month window. That number is the real PMF signal.
+    </div>
+    <table>
+      <thead><tr><th>Milestone</th><th>Active Advertisers</th><th>Avg Monthly Spend</th><th>Monthly Run Rate</th><th>Conservative ARR</th><th>Upside ARR</th></tr></thead>
+      <tbody>
+        <tr><td>Now · Q1 2026</td><td class="num">~25–35</td><td class="num">€6–8K</td><td class="num">€170–250K</td><td class="num">~€2M</td><td class="num">—</td></tr>
+        <tr><td>Phase 1 End · Q3 2026</td><td class="num">60–70</td><td class="num">€8–12K</td><td class="num">€550–750K</td><td class="num">~€4M</td><td class="num">~€4.5M</td></tr>
+        <tr><td>Phase 2 End · Q1 2027</td><td class="num">100–120</td><td class="num">€12–16K</td><td class="num">€1.2–1.7M</td><td class="num">~€7M</td><td class="num">~€8.5M</td></tr>
+        <tr><td>Phase 3 End · Q4 2027</td><td class="num">160–200</td><td class="num">€15–20K</td><td class="num">€2.4–3.3M</td><td class="num highlight">~€10M</td><td class="num highlight">€12–13M</td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:12px;color:var(--text-dim);margin-top:4px;">Conservative path: DACH only, no events beyond visitor mode, no UK contribution. Upside path: Instagram contributing from Q3 2026, UK adding ~15% of Phase 3 revenue, expansion accounting for 45%+ of Phase 2–3 growth, relaunch pipeline spike firing in May 2026 as planned.</p>
+
+    <h3>Pipeline Math — Leads to Revenue</h3>
+    <p>Revenue targets only mean something when you can show the pipeline coverage required to hit them. A GTM lead must think in conversion rates and sales capacity, not just advertiser counts.</p>
+
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:hidden;margin:16px 0;">
+      <div style="padding:14px 18px;border-bottom:1px solid var(--border);font-size:10px;font-family:'DM Mono',monospace;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-dim);">Phase 1 Pipeline Model · Now → Q3 2026 · Target: 35 net new closed accounts</div>
+      <div style="padding:16px 18px;">
+        <div style="display:flex;align-items:stretch;gap:0;overflow-x:auto;">
+
+          <div style="flex:1;min-width:100px;text-align:center;padding:12px 8px;border-right:1px solid var(--border);">
+            <div style="font-family:'Instrument Serif',serif;font-size:26px;color:var(--text-muted);line-height:1;">~400</div>
+            <div style="font-size:9px;font-family:'DM Mono',monospace;text-transform:uppercase;letter-spacing:0.06em;color:var(--text-dim);margin-top:3px;">Accounts<br>Contacted</div>
+          </div>
+
+          <div style="display:flex;align-items:center;padding:0 6px;color:var(--text-dim);font-size:12px;font-family:'DM Mono',monospace;">→</div>
+
+          <div style="flex:1;min-width:100px;text-align:center;padding:12px 8px;border-right:1px solid var(--border);">
+            <div style="font-family:'Instrument Serif',serif;font-size:26px;color:var(--accent3);line-height:1;">~100</div>
+            <div style="font-size:9px;font-family:'DM Mono',monospace;text-transform:uppercase;letter-spacing:0.06em;color:var(--text-dim);margin-top:3px;">Replies /<br>Engaged</div>
+            <div style="font-size:10px;color:var(--text-dim);margin-top:4px;">~25% reply rate</div>
+          </div>
+
+          <div style="display:flex;align-items:center;padding:0 6px;color:var(--text-dim);font-size:12px;font-family:'DM Mono',monospace;">→</div>
+
+          <div style="flex:1;min-width:100px;text-align:center;padding:12px 8px;border-right:1px solid var(--border);">
+            <div style="font-family:'Instrument Serif',serif;font-size:26px;color:var(--accent3);line-height:1;">~60</div>
+            <div style="font-size:9px;font-family:'DM Mono',monospace;text-transform:uppercase;letter-spacing:0.06em;color:var(--text-dim);margin-top:3px;">Demos<br>Held</div>
+            <div style="font-size:10px;color:var(--text-dim);margin-top:4px;">~60% to demo</div>
+          </div>
+
+          <div style="display:flex;align-items:center;padding:0 6px;color:var(--text-dim);font-size:12px;font-family:'DM Mono',monospace;">→</div>
+
+          <div style="flex:1;min-width:100px;text-align:center;padding:12px 8px;border-right:1px solid var(--border);">
+            <div style="font-family:'Instrument Serif',serif;font-size:26px;color:var(--accent);line-height:1;">~35</div>
+            <div style="font-size:9px;font-family:'DM Mono',monospace;text-transform:uppercase;letter-spacing:0.06em;color:var(--text-dim);margin-top:3px;">Deals<br>Closed</div>
+            <div style="font-size:10px;color:var(--text-dim);margin-top:4px;">50–60% demo-to-close*</div>
+          </div>
+
+          <div style="display:flex;align-items:center;padding:0 6px;color:var(--text-dim);font-size:12px;font-family:'DM Mono',monospace;">→</div>
+
+          <div style="flex:1;min-width:110px;text-align:center;padding:12px 8px;background:rgba(232,255,71,0.04);">
+            <div style="font-family:'Instrument Serif',serif;font-size:26px;color:var(--accent);line-height:1;">~€4M</div>
+            <div style="font-size:9px;font-family:'DM Mono',monospace;text-transform:uppercase;letter-spacing:0.06em;color:var(--text-dim);margin-top:3px;">ARR incl.<br>Expansion</div>
+            <div style="font-size:10px;color:var(--text-dim);margin-top:4px;">35 new + existing base</div>
+          </div>
+
+        </div>
+      </div>
+      <div style="padding:10px 18px;border-top:1px solid var(--border);font-size:11px;color:var(--text-dim);line-height:1.6;">
+        <strong style="color:var(--text-muted);">Pipeline coverage ratio: 10:1</strong> — 10 accounts contacted for every 1 closed. At 50–80 new contacts/week by Phase 1 mid-point, this model is achievable within 6 months. Expansion from existing accounts adds ~€1M of the €4M target at near-zero CAC, reducing required new logo pipeline accordingly.
+        <br><strong style="color:var(--text-muted);margin-top:4px;display:inline-block;">GTM capacity check:</strong> 60 demos in 6 months = ~2–3 demos/week for one GTM lead — comfortably within capacity when sequences run the top-of-funnel automatically.
+        <br><span style="color:var(--text-dim);margin-top:4px;display:inline-block;">*50–60% demo-to-close is elevated vs typical B2B SaaS but defensible here: pay-per-result removes the primary close objection (upfront risk), no contract removes the second (commitment), and demos are ICP-filtered before booking — we're not demoing everyone who replies.</span>
+      </div>
+    </div>
+
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:8px;overflow:hidden;margin:12px 0;">
+      <div style="padding:12px 18px;border-bottom:1px solid var(--border);font-size:10px;font-family:'DM Mono',monospace;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-dim);">Conversion Rate Benchmarks by Maturity Level</div>
+      <table style="margin:0;">
+        <thead><tr><th>Maturity Level</th><th>Reply Rate</th><th>Reply → Demo</th><th>Demo → Close</th><th>Blended Close Rate</th><th>Avg First ACV</th></tr></thead>
+        <tbody>
+          <tr><td>Level 1 — Experimenting</td><td class="num">20–25%</td><td class="num">50%</td><td class="num">25–35%</td><td class="num" style="color:var(--yellow);">~15%</td><td class="num">€5–10K</td></tr>
+          <tr><td>Level 2 — Already Using Creators</td><td class="num">30–35%</td><td class="num">70%</td><td class="num">45–55%</td><td class="num" style="color:var(--green);">~30–35%</td><td class="num">€10–20K</td></tr>
+          <tr><td>Level 3 — Heavy Spenders</td><td class="num">25–30%</td><td class="num">65%</td><td class="num">30–40%</td><td class="num" style="color:var(--yellow);">~20–25%</td><td class="num">€20–50K+</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:11px;color:var(--text-dim);">Benchmarks estimated from comparable creator marketing and SaaS GTM motions. To be validated and updated from Attio data by Day 60. Level 2 is the highest-efficiency segment — prioritised in outbound sequencing accordingly.</p>
+  </section>
+
+  <!-- 12 -->
+  <section class="section" id="assumptions">
+    <div class="section-header">
+      <span class="section-num">12</span>
+      <h2 class="section-title">What This Plan Assumes</h2>
+    </div>
+    <p>The strategy is built on these prerequisites. If any are materially wrong, the plan adjusts — it doesn't collapse.</p>
+    <ul class="assumption-list">
+      <li><strong>GTM tooling is already operational.</strong> Clay, Apollo, Instantly, LinkedIn Sales Navigator, and Attio are running. This plan layers strategy and sequencing on top of existing infrastructure.</li>
+      <li><strong>Attio data is clean and complete enough for Week 1 ICP analysis.</strong> If campaign data is inconsistently tagged, data hygiene becomes a Day 1 task before analysis begins.</li>
+      <li><strong>Content review and creator approval features ship in Q2 2026 as planned.</strong> GTM re-engagement motions are pre-built around this timeline. A delay shifts the wave accordingly.</li>
+      <li><strong>Instagram campaign capability goes live mid-2026.</strong> The re-engagement list for Instagram-first prospects gets built now, activated on launch day.</li>
+      <li><strong>One dedicated GTM lead owns pipeline and operations end-to-end</strong> with high agency and full ownership of the motion described.</li>
+      <li><strong>UK creator base on the platform is sufficient before UK outbound begins.</strong> GTM cannot outpace product readiness. UK outbound is gated on platform capability, not just revenue milestone.</li>
+      <li><strong>No event investment is committed in advance.</strong> Every event has a visitor fallback under €600 regardless of revenue level.</li>
+    </ul>
+    <div class="callout flag">
+      <span class="flag-icon">⚑</span>
+      <div><strong>Internal alignment needed in Week 1:</strong> The CreatorScale website positions "free forever, pay per result, no minimum budget." Internal sales qualification docs set €10K+ monthly as the hard minimum for brand advertisers. These need to be aligned before outbound begins — either the self-serve small-ticket segment is actively encouraged (which has real network effects value: more campaigns → smarter AI matching → better outcomes for all advertisers) or it's deprioritized in favor of €10K+ accounts. The GTM motion and messaging should reflect whichever direction is chosen, consistently.</div>
+    </div>
+  </section>
+
+  <!-- 13 -->
+  <section class="section" id="day90">
+    <div class="section-header">
+      <span class="section-num">13</span>
+      <h2 class="section-title">First 90 Days — What Gets Executed</h2>
+    </div>
+    <p>The strategy is only as good as what happens on Monday morning. These are the concrete moves, in order.</p>
+    <div class="callout blue" style="margin-bottom:20px;">
+      <strong>The opening credibility move for every outreach, every demo, and every event conversation:</strong> A flagship campaign — 350 creator videos, 37M views across platforms from a single campaign — is the proof that the power law approach works at scale. That compound effect is exactly what CreatorScale delivers for brand advertisers. It is not a music story. It is a reach and ROI story. Use it first.
+    </div>
+    <div class="sprint">
+      <div class="sprint-col">
+        <div class="sprint-header">Days 1–30 · Foundation</div>
+        <ul class="sprint-items">
+          <li>Full Attio data audit — cluster 100 campaigns by outcome + advertiser type</li>
+          <li>Build ICP v2 — reweight fit and intent scoring model with real data</li>
+          <li>Identify re-engagement list for Q2 feature launch</li>
+          <li>Set up Apollo trigger alerts for Tier 0/1 accounts</li>
+          <li>Build Clay enrichment workflows for beauty + app verticals</li>
+          <li>Configure dual-score routing in Clay — Fit Score inputs from firmographics, Intent Score inputs from Apollo trigger signals</li>
+          <li>Extract 6 vertical case study cards</li>
+          <li>Define + validate Standard Entry Campaign package</li>
+          <li>Activate top 20 named persona prospects with tailored sequences</li>
+          <li class="flag-item">Align internally: self-serve small tickets vs €10K+ focus — resolve messaging before outbound</li>
+        </ul>
+      </div>
+      <div class="sprint-col">
+        <div class="sprint-header">Days 31–60 · Pipeline</div>
+        <ul class="sprint-items">
+          <li>First demos running — vertical case study first, entry offer close</li>
+          <li>Launch structured expansion motion for all 1-campaign advertisers</li>
+          <li>A/B test: trigger-activated vs cold outreach — track reply + meeting rate</li>
+          <li>Begin relaunch GTM planning — build May 2026 re-engagement list</li>
+          <li>Produce first 2 LinkedIn content briefs for founding team</li>
+          <li>Begin own brand event planning — venue options, guest list logic</li>
+          <li>Close first 3–5 new accounts from outbound sequences</li>
+          <li>First expansion calls with existing advertisers</li>
+          <li class="flag-item">Flag product constraint conversations surfacing in demos to product team</li>
+        </ul>
+      </div>
+      <div class="sprint-col">
+        <div class="sprint-header">Days 61–90 · Iterate</div>
+        <ul class="sprint-items">
+          <li>Review A/B test — reallocate to winning approach</li>
+          <li>First post-campaign advocate asks on completed campaigns</li>
+          <li>Draft LinkedIn posts for 1–2 willing customer advocates</li>
+          <li>Update ICP v2 based on first 30 outbound data points</li>
+          <li>Launch Tier 2 automated sequences for wider good-fit list</li>
+          <li>Confirm brand event date + venue — begin guest list outreach</li>
+          <li>Pre-build Instagram re-engagement contact list for mid-2026</li>
+          <li>Deliver pipeline forecasting and GTM capacity planning to founding team — ensuring opportunity generation aligns with sales capacity and revenue targets</li>
+          <li class="flag-item">Kill or scale each initiative — no sacred cows, data only</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- 14 -->
+  <section class="section" id="honest">
+    <div class="section-header">
+      <span class="section-num">14</span>
+      <h2 class="section-title">What I'm Not Saying</h2>
+    </div>
+    <p>Honest strategy means being clear about constraints and open questions. These aren't problems with the plan — they're what a GTM lead needs to know going in.</p>
+    <div class="cards two">
+      <div class="card">
+        <div class="card-title">⚠️ Product Constraints Are Real Until Q2 2026</div>
+        <p class="card-body">Content pre-approval and creator pre-selection are not live yet. These features matter to mid-to-large brand advertisers with brand safety requirements — a meaningful segment of the ICP is currently unserviceable. Both are in development for Q2 2026. The GTM motion must respect this timeline. Overselling current capabilities creates churn, not growth.</p>
+      </div>
+      <div class="card">
+        <div class="card-title">⚠️ This Is Not a Volume Outbound Play</div>
+        <p class="card-body">The strategy deliberately under-invests in top-of-funnel volume until ICP v2 is validated from Attio. In the tight-knit DACH marketing community, reputation travels fast. Quality of targeting over quantity of touches — especially in the first 90 days.</p>
+      </div>
+      <div class="card">
+        <div class="card-title">⚠️ UK Needs Platform Readiness, Not Just GTM</div>
+        <p class="card-body">UK creator base depth determines whether UK campaigns can be fulfilled. GTM cannot outpace this. UK outbound is gated on platform capability confirmation — launching outbound before creator supply is there creates advertiser disappointment at the worst possible moment.</p>
+      </div>
+      <div class="card">
+        <div class="card-title">⚠️ Attio Data Quality Is the Foundation</div>
+        <p class="card-body">Everything in Phase 1 depends on Attio data being clean and consistently tagged. If it isn't, data hygiene is the actual Week 1 job before any outbound moves. Known variable, assess on Day 1.</p>
+      </div>
+      <div class="card">
+        <div class="card-title">⚠️ The GTM System Takes Time to Calibrate</div>
+        <p class="card-body">The architecture described here is the destination, not the Day 1 state. Dual scoring, Claude agent interpretation, and automated routing are only meaningful once enough pipeline data exists to validate the signals. Until Month 6–12, the human running this system is the primary intelligence layer — manually interpreting signals, writing the first sequences, and making the routing calls. That's not a limitation. That's how the system learns what to automate.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+</div>
+
+<div class="doc-footer">
+  <span class="footer-note">GTM Strategy · Creator Marketing Platform · Portfolio Case Study</span>
+  <span class="footer-note">Built on: 100 brand campaigns · ICP v1 · Signal-based outbound architecture</span>
+</div>
+
+<script>
+  function smoothTo(e, id) {
+    e.preventDefault();
+    const t = document.getElementById(id);
+    if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    if (!a.getAttribute('onclick') && a.getAttribute('href') !== '#') {
+      a.addEventListener('click', e => {
+        e.preventDefault();
+        const t = document.querySelector(a.getAttribute('href'));
+        if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    }
+  });
+  const sections = document.querySelectorAll('section[id]');
+  const links = document.querySelectorAll('.sidebar a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => { if (window.scrollY >= s.offsetTop - 80) current = s.id; });
+    links.forEach(a => {
+      a.classList.remove('active');
+      if (a.getAttribute('href') === '#' + current) a.classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>
